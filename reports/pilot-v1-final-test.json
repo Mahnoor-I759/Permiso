@@ -1,0 +1,192 @@
+{
+  "test_apps": 18,
+  "test_sha256": "9fe30b98b43813dfe04758efc0c77e1e863696abf81e6d4896ccd08ed500da01",
+  "threshold": 0.5,
+  "minilm_truncated": 17,
+  "results": {
+    "tfidf": {
+      "micro_f1": 0.6,
+      "macro_f1": 0.3671497584541063,
+      "exact_match_accuracy": 0.3333333333333333,
+      "per_label": {
+        "camera": {
+          "precision": 0.7692307692307693,
+          "recall": 1.0,
+          "f1": 0.8695652173913043,
+          "support": 10,
+          "predicted_positive": 13,
+          "average_precision": 0.9430122655122655,
+          "confusion": {
+            "tn": 5,
+            "fp": 3,
+            "fn": 0,
+            "tp": 10
+          }
+        },
+        "microphone": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1": 0.6666666666666666,
+          "support": 9,
+          "predicted_positive": 9,
+          "average_precision": 0.7807470307470308,
+          "confusion": {
+            "tn": 6,
+            "fp": 3,
+            "fn": 3,
+            "tp": 6
+          }
+        },
+        "location": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "support": 10,
+          "predicted_positive": 5,
+          "average_precision": 0.9451515151515151,
+          "confusion": {
+            "tn": 8,
+            "fp": 0,
+            "fn": 5,
+            "tp": 5
+          }
+        },
+        "read_contacts": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 6,
+          "predicted_positive": 0,
+          "average_precision": 0.821067821067821,
+          "confusion": {
+            "tn": 12,
+            "fp": 0,
+            "fn": 6,
+            "tp": 0
+          }
+        },
+        "read_calendar": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 4,
+          "predicted_positive": 0,
+          "average_precision": 0.5666666666666667,
+          "confusion": {
+            "tn": 14,
+            "fp": 0,
+            "fn": 4,
+            "tp": 0
+          }
+        },
+        "display_overlay": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 4,
+          "predicted_positive": 0,
+          "average_precision": 0.8611111111111112,
+          "confusion": {
+            "tn": 14,
+            "fp": 0,
+            "fn": 4,
+            "tp": 0
+          }
+        }
+      },
+      "model_sha256": "ec403c0a6c0cd7a2ba4772958b05fcd128a192a4b3d5d24798730a46e1355fa0"
+    },
+    "minilm": {
+      "micro_f1": 0.684931506849315,
+      "macro_f1": 0.45839345839345835,
+      "exact_match_accuracy": 0.3888888888888889,
+      "per_label": {
+        "camera": {
+          "precision": 0.8333333333333334,
+          "recall": 1.0,
+          "f1": 0.9090909090909091,
+          "support": 10,
+          "predicted_positive": 12,
+          "average_precision": 0.9354365030971792,
+          "confusion": {
+            "tn": 6,
+            "fp": 2,
+            "fn": 0,
+            "tp": 10
+          }
+        },
+        "microphone": {
+          "precision": 0.7777777777777778,
+          "recall": 0.7777777777777778,
+          "f1": 0.7777777777777778,
+          "support": 9,
+          "predicted_positive": 9,
+          "average_precision": 0.8512937761190322,
+          "confusion": {
+            "tn": 7,
+            "fp": 2,
+            "fn": 2,
+            "tp": 7
+          }
+        },
+        "location": {
+          "precision": 0.875,
+          "recall": 0.7,
+          "f1": 0.7777777777777778,
+          "support": 10,
+          "predicted_positive": 8,
+          "average_precision": 0.918365799205386,
+          "confusion": {
+            "tn": 7,
+            "fp": 1,
+            "fn": 3,
+            "tp": 7
+          }
+        },
+        "read_contacts": {
+          "precision": 1.0,
+          "recall": 0.16666666666666666,
+          "f1": 0.2857142857142857,
+          "support": 6,
+          "predicted_positive": 1,
+          "average_precision": 0.7619047675813952,
+          "confusion": {
+            "tn": 12,
+            "fp": 0,
+            "fn": 5,
+            "tp": 1
+          }
+        },
+        "read_calendar": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 4,
+          "predicted_positive": 0,
+          "average_precision": 0.6950757652521133,
+          "confusion": {
+            "tn": 14,
+            "fp": 0,
+            "fn": 4,
+            "tp": 0
+          }
+        },
+        "display_overlay": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 4,
+          "predicted_positive": 0,
+          "average_precision": 0.8500000014901161,
+          "confusion": {
+            "tn": 14,
+            "fp": 0,
+            "fn": 4,
+            "tp": 0
+          }
+        }
+      },
+      "model_sha256": "db24f9ba0ac016bbaf5df2f2611192b4fe0ff57d2746e1aade6887d8372439a3"
+    }
+  }
+}

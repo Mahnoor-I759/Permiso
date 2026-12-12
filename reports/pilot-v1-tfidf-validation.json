@@ -1,0 +1,138 @@
+{
+  "dataset_version": "pilot-v1",
+  "model": "tfidf_one_vs_rest_logistic_regression",
+  "train_rows": 84,
+  "validation_rows": 18,
+  "inputs_sha256": {
+    "train": "9025f23575f8545c4c4bb277f461b0762b45e7f80eb5f6fac268dc471ac5e474",
+    "validation": "264fe3c49d4009bee6a2700ff64611ff53cf8eb54e97444c6df5aaef8dd805f5"
+  },
+  "threshold": 0.5,
+  "feature_count": 5814,
+  "settings": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 2,
+    "sublinear_tf": true,
+    "regularization_alpha": 1.0,
+    "max_iter": 1000
+  },
+  "versions": {
+    "scikit-learn": "1.10.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0"
+  },
+  "validation": {
+    "micro_f1": 0.6923076923076923,
+    "macro_f1": 0.42368421052631583,
+    "exact_match_accuracy": 0.2222222222222222,
+    "per_label": {
+      "camera": {
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1": 0.8,
+        "support": 10,
+        "predicted_positive": 15,
+        "average_precision": 0.8627228327228327
+      },
+      "microphone": {
+        "precision": 0.8,
+        "recall": 0.8888888888888888,
+        "f1": 0.8421052631578947,
+        "support": 9,
+        "predicted_positive": 10,
+        "average_precision": 0.8730870980870982
+      },
+      "location": {
+        "precision": 1.0,
+        "recall": 0.8181818181818182,
+        "f1": 0.9,
+        "support": 11,
+        "predicted_positive": 9,
+        "average_precision": 1.0
+      },
+      "read_contacts": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 5,
+        "predicted_positive": 0,
+        "average_precision": 0.8433333333333333
+      },
+      "read_calendar": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 4,
+        "predicted_positive": 0,
+        "average_precision": 0.42083333333333334
+      },
+      "display_overlay": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 5,
+        "predicted_positive": 0,
+        "average_precision": 0.5823809523809524
+      }
+    }
+  },
+  "training_prevalence_reference": {
+    "micro_f1": 0.475,
+    "macro_f1": 0.23015873015873015,
+    "exact_match_accuracy": 0.0,
+    "per_label": {
+      "camera": {
+        "precision": 0.5555555555555556,
+        "recall": 1.0,
+        "f1": 0.7142857142857143,
+        "support": 10,
+        "predicted_positive": 18,
+        "average_precision": 0.5555555555555556
+      },
+      "microphone": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666,
+        "support": 9,
+        "predicted_positive": 18,
+        "average_precision": 0.5
+      },
+      "location": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 11,
+        "predicted_positive": 0,
+        "average_precision": 0.6111111111111112
+      },
+      "read_contacts": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 5,
+        "predicted_positive": 0,
+        "average_precision": 0.2777777777777778
+      },
+      "read_calendar": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 4,
+        "predicted_positive": 0,
+        "average_precision": 0.2222222222222222
+      },
+      "display_overlay": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 5,
+        "predicted_positive": 0,
+        "average_precision": 0.2777777777777778
+      }
+    }
+  }
+}

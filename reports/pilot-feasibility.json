@@ -1,0 +1,167 @@
+{
+  "locale": {
+    "lang": "en",
+    "country": "us"
+  },
+  "totals": {
+    "seeded": 120,
+    "permission_attempted": 120,
+    "descriptions": 120,
+    "nonempty_permission_responses": 120,
+    "paired_store_labels": 120,
+    "paired_specific_groups": 105,
+    "paired_exact_ids": 0
+  },
+  "by_seed_category": {
+    "Tools": {
+      "seeded": 10,
+      "permission_attempted": 10,
+      "descriptions": 10,
+      "nonempty_permission_responses": 10,
+      "paired_store_labels": 10,
+      "paired_specific_groups": 2,
+      "paired_exact_ids": 0
+    },
+    "Finance": {
+      "seeded": 10,
+      "permission_attempted": 10,
+      "descriptions": 10,
+      "nonempty_permission_responses": 10,
+      "paired_store_labels": 10,
+      "paired_specific_groups": 8,
+      "paired_exact_ids": 0
+    },
+    "Photography": {
+      "seeded": 10,
+      "permission_attempted": 10,
+      "descriptions": 10,
+      "nonempty_permission_responses": 10,
+      "paired_store_labels": 10,
+      "paired_specific_groups": 10,
+      "paired_exact_ids": 0
+    },
+    "Games": {
+      "seeded": 10,
+      "permission_attempted": 10,
+      "descriptions": 10,
+      "nonempty_permission_responses": 10,
+      "paired_store_labels": 10,
+      "paired_specific_groups": 6,
+      "paired_exact_ids": 0
+    },
+    "Social": {
+      "seeded": 10,
+      "permission_attempted": 10,
+      "descriptions": 10,
+      "nonempty_permission_responses": 10,
+      "paired_store_labels": 10,
+      "paired_specific_groups": 10,
+      "paired_exact_ids": 0
+    },
+    "Communication": {
+      "seeded": 10,
+      "permission_attempted": 10,
+      "descriptions": 10,
+      "nonempty_permission_responses": 10,
+      "paired_store_labels": 10,
+      "paired_specific_groups": 10,
+      "paired_exact_ids": 0
+    },
+    "Productivity": {
+      "seeded": 10,
+      "permission_attempted": 10,
+      "descriptions": 10,
+      "nonempty_permission_responses": 10,
+      "paired_store_labels": 10,
+      "paired_specific_groups": 10,
+      "paired_exact_ids": 0
+    },
+    "Health": {
+      "seeded": 10,
+      "permission_attempted": 10,
+      "descriptions": 10,
+      "nonempty_permission_responses": 10,
+      "paired_store_labels": 10,
+      "paired_specific_groups": 9,
+      "paired_exact_ids": 0
+    },
+    "Education": {
+      "seeded": 10,
+      "permission_attempted": 10,
+      "descriptions": 10,
+      "nonempty_permission_responses": 10,
+      "paired_store_labels": 10,
+      "paired_specific_groups": 10,
+      "paired_exact_ids": 0
+    },
+    "Shopping": {
+      "seeded": 10,
+      "permission_attempted": 10,
+      "descriptions": 10,
+      "nonempty_permission_responses": 10,
+      "paired_store_labels": 10,
+      "paired_specific_groups": 10,
+      "paired_exact_ids": 0
+    },
+    "Weather": {
+      "seeded": 10,
+      "permission_attempted": 10,
+      "descriptions": 10,
+      "nonempty_permission_responses": 10,
+      "paired_store_labels": 10,
+      "paired_specific_groups": 10,
+      "paired_exact_ids": 0
+    },
+    "Music": {
+      "seeded": 10,
+      "permission_attempted": 10,
+      "descriptions": 10,
+      "nonempty_permission_responses": 10,
+      "paired_store_labels": 10,
+      "paired_specific_groups": 10,
+      "paired_exact_ids": 0
+    }
+  },
+  "permission_statuses": {
+    "ok": 120
+  },
+  "paired_store_group_counts": {
+    "Other": 120,
+    "Uncategorized": 109,
+    "Wi-Fi connection information": 93,
+    "Photos/Media/Files": 84,
+    "Storage": 84,
+    "Camera": 67,
+    "Microphone": 60,
+    "Location": 59,
+    "Contacts": 47,
+    "Phone": 44,
+    "Device ID & call information": 43,
+    "Identity": 38,
+    "Calendar": 23,
+    "SMS": 8,
+    "Device & app history": 8,
+    "Wearable sensors/Activity data": 6
+  },
+  "duplicate_normalized_description_rows": 0,
+  "detail_description_checks": {
+    "ok": 12,
+    "normalized_matches": 12
+  },
+  "specific_group_names": [
+    "Calendar",
+    "Camera",
+    "Contacts",
+    "Location",
+    "Microphone",
+    "Phone",
+    "Photos/Media/Files",
+    "SMS",
+    "Storage"
+  ],
+  "candidates_for_2000_at_observed_yield": {
+    "paired_store_labels": 2000,
+    "paired_specific_groups": 2286,
+    "paired_exact_ids": null
+  }
+}

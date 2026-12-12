@@ -1,0 +1,8 @@
+google-play-scraper==1.4.0
+scikit-learn==1.10.0
+numpy==2.5.5
+joblib==1.6.0
+onnxruntime==1.32.0
+tokenizers==0.23.3
+streamlit==1.68.0
+pyaxmlparser==0.3.31

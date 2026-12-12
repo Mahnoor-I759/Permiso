@@ -1,0 +1,33 @@
+﻿{
+  "camera": {
+    "Camera": [
+      "take pictures and videos"
+    ]
+  },
+  "microphone": {
+    "Microphone": [
+      "record audio"
+    ]
+  },
+  "location": {
+    "Location": [
+      "approximate location (network-based)",
+      "precise location (gps and network-based)"
+    ]
+  },
+  "read_contacts": {
+    "Contacts": [
+      "read your contacts"
+    ]
+  },
+  "read_calendar": {
+    "Calendar": [
+      "read calendar events plus confidential information"
+    ]
+  },
+  "display_overlay": {
+    "Other": [
+      "draw over other apps"
+    ]
+  }
+}

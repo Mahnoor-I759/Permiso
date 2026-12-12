@@ -1,0 +1,166 @@
+﻿{
+  "ordinary": {
+    "entries": 2,
+    "declared_bytes": 47,
+    "findings": [],
+    "apks": []
+  },
+  "flagged": {
+    "entries": 9,
+    "declared_bytes": 66221,
+    "findings": [
+      {
+        "member": "notes/../readme.txt",
+        "check": "Unsafe path",
+        "detail": "Absolute or traversing path, drive prefix, or embedded null."
+      },
+      {
+        "member": "repeated.txt",
+        "check": "High compression ratio",
+        "detail": "Declared size is over 100 times the compressed size."
+      },
+      {
+        "member": "image.png",
+        "check": "File type mismatch",
+        "detail": "Extension .png and header unknown differ."
+      },
+      {
+        "member": "NOTES/REPORT.TXT",
+        "check": "Duplicate path",
+        "detail": "Multiple entries share this case-insensitive path."
+      },
+      {
+        "member": "notes/link",
+        "check": "Symbolic link",
+        "detail": "Link target was left unread."
+      },
+      {
+        "member": "first.zip",
+        "check": "Nested archive",
+        "detail": "Nested ZIP reached for static inspection."
+      },
+      {
+        "member": "first.zip / second.zip",
+        "check": "Nested archive",
+        "detail": "Nested ZIP reached for static inspection."
+      },
+      {
+        "member": "first.zip / second.zip / third.zip",
+        "check": "Nesting depth limit",
+        "detail": "Nested ZIP beyond two levels was skipped."
+      }
+    ],
+    "apks": []
+  },
+  "entry_limit": {
+    "entries": 1001,
+    "declared_bytes": 0,
+    "findings": [
+      {
+        "member": "(root)",
+        "check": "Entry count limit",
+        "detail": "More than 1,000 cumulative entries. This archive level was skipped."
+      }
+    ],
+    "apks": []
+  },
+  "non_zip_rejected": true,
+  "embedded_apk": {
+    "entries": 1,
+    "declared_bytes": 826576,
+    "findings": [],
+    "apks": [
+      {
+        "member": "sample/app.apk",
+        "package": "a2dp.Vol",
+        "permissions": [
+          {
+            "permission": "android.permission.RECEIVE_BOOT_COMPLETED",
+            "declaration": "uses-permission",
+            "maxSdkVersion": null
+          },
+          {
+            "permission": "android.permission.CHANGE_WIFI_STATE",
+            "declaration": "uses-permission",
+            "maxSdkVersion": null
+          },
+          {
+            "permission": "android.permission.ACCESS_WIFI_STATE",
+            "declaration": "uses-permission",
+            "maxSdkVersion": null
+          },
+          {
+            "permission": "android.permission.KILL_BACKGROUND_PROCESSES",
+            "declaration": "uses-permission",
+            "maxSdkVersion": null
+          },
+          {
+            "permission": "android.permission.BLUETOOTH",
+            "declaration": "uses-permission",
+            "maxSdkVersion": null
+          },
+          {
+            "permission": "android.permission.BLUETOOTH_ADMIN",
+            "declaration": "uses-permission",
+            "maxSdkVersion": null
+          },
+          {
+            "permission": "com.android.launcher.permission.READ_SETTINGS",
+            "declaration": "uses-permission",
+            "maxSdkVersion": null
+          },
+          {
+            "permission": "android.permission.RECEIVE_SMS",
+            "declaration": "uses-permission",
+            "maxSdkVersion": null
+          },
+          {
+            "permission": "android.permission.MODIFY_AUDIO_SETTINGS",
+            "declaration": "uses-permission",
+            "maxSdkVersion": null
+          },
+          {
+            "permission": "android.permission.READ_CONTACTS",
+            "declaration": "uses-permission",
+            "maxSdkVersion": null
+          },
+          {
+            "permission": "android.permission.ACCESS_COARSE_LOCATION",
+            "declaration": "uses-permission",
+            "maxSdkVersion": null
+          },
+          {
+            "permission": "android.permission.ACCESS_FINE_LOCATION",
+            "declaration": "uses-permission",
+            "maxSdkVersion": null
+          },
+          {
+            "permission": "android.permission.ACCESS_LOCATION_EXTRA_COMMANDS",
+            "declaration": "uses-permission",
+            "maxSdkVersion": null
+          },
+          {
+            "permission": "android.permission.WRITE_EXTERNAL_STORAGE",
+            "declaration": "uses-permission",
+            "maxSdkVersion": null
+          },
+          {
+            "permission": "android.permission.READ_PHONE_STATE",
+            "declaration": "uses-permission",
+            "maxSdkVersion": null
+          },
+          {
+            "permission": "android.permission.BROADCAST_STICKY",
+            "declaration": "uses-permission",
+            "maxSdkVersion": null
+          },
+          {
+            "permission": "android.permission.GET_ACCOUNTS",
+            "declaration": "uses-permission",
+            "maxSdkVersion": null
+          }
+        ]
+      }
+    ]
+  }
+}

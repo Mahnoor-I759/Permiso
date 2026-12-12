@@ -1,0 +1,148 @@
+{
+  "dataset_version": "pilot-v1",
+  "encoder": {
+    "id": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "format": "ONNX FP32",
+    "provider": "CPUExecutionProvider",
+    "dimensions": 384,
+    "max_tokens": 256,
+    "truncated_descriptions": {
+      "train": 80,
+      "validation": 18
+    },
+    "pooling": "attention-masked mean and L2 normalization"
+  },
+  "train_rows": 84,
+  "validation_rows": 18,
+  "inputs_sha256": {
+    "train": "9025f23575f8545c4c4bb277f461b0762b45e7f80eb5f6fac268dc471ac5e474",
+    "validation": "264fe3c49d4009bee6a2700ff64611ff53cf8eb54e97444c6df5aaef8dd805f5"
+  },
+  "threshold": 0.5,
+  "settings": {
+    "regularization_alpha": 1.0,
+    "max_iter": 1000
+  },
+  "versions": {
+    "scikit-learn": "1.10.0",
+    "onnxruntime": "1.32.0",
+    "tokenizers": "0.23.3",
+    "numpy": "2.5.5"
+  },
+  "validation": {
+    "micro_f1": 0.725,
+    "macro_f1": 0.5177363699102829,
+    "exact_match_accuracy": 0.16666666666666666,
+    "per_label": {
+      "camera": {
+        "precision": 0.6923076923076923,
+        "recall": 0.9,
+        "f1": 0.782608695652174,
+        "support": 10,
+        "predicted_positive": 13,
+        "average_precision": 0.8871031765190391
+      },
+      "microphone": {
+        "precision": 0.7272727272727273,
+        "recall": 0.8888888888888888,
+        "f1": 0.8,
+        "support": 9,
+        "predicted_positive": 11,
+        "average_precision": 0.9297008622533234
+      },
+      "location": {
+        "precision": 1.0,
+        "recall": 0.9090909090909091,
+        "f1": 0.9523809523809523,
+        "support": 11,
+        "predicted_positive": 10,
+        "average_precision": 1.0
+      },
+      "read_contacts": {
+        "precision": 1.0,
+        "recall": 0.4,
+        "f1": 0.5714285714285714,
+        "support": 5,
+        "predicted_positive": 2,
+        "average_precision": 0.9111111217074921
+      },
+      "read_calendar": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 4,
+        "predicted_positive": 0,
+        "average_precision": 0.2854437306523323
+      },
+      "display_overlay": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 5,
+        "predicted_positive": 0,
+        "average_precision": 0.7103174724985681
+      }
+    }
+  },
+  "tfidf_validation": {
+    "micro_f1": 0.6923076923076923,
+    "macro_f1": 0.42368421052631583,
+    "exact_match_accuracy": 0.2222222222222222,
+    "per_label": {
+      "camera": {
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1": 0.8,
+        "support": 10,
+        "predicted_positive": 15,
+        "average_precision": 0.8627228327228327
+      },
+      "microphone": {
+        "precision": 0.8,
+        "recall": 0.8888888888888888,
+        "f1": 0.8421052631578947,
+        "support": 9,
+        "predicted_positive": 10,
+        "average_precision": 0.8730870980870982
+      },
+      "location": {
+        "precision": 1.0,
+        "recall": 0.8181818181818182,
+        "f1": 0.9,
+        "support": 11,
+        "predicted_positive": 9,
+        "average_precision": 1.0
+      },
+      "read_contacts": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 5,
+        "predicted_positive": 0,
+        "average_precision": 0.8433333333333333
+      },
+      "read_calendar": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 4,
+        "predicted_positive": 0,
+        "average_precision": 0.42083333333333334
+      },
+      "display_overlay": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 5,
+        "predicted_positive": 0,
+        "average_precision": 0.5823809523809524
+      }
+    }
+  },
+  "delta_vs_tfidf": {
+    "micro_f1": 0.03269230769230769,
+    "macro_f1": 0.0940521593839671,
+    "exact_match_accuracy": -0.05555555555555555
+  }
+}

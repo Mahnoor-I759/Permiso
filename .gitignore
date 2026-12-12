@@ -1,0 +1,7 @@
+.venv/
+.vs/
+__pycache__/
+*.py[cod]
+data/raw/
+data/processed/
+artifacts/

@@ -1,0 +1,124 @@
+{
+  "dataset_version": "pilot-v1",
+  "encoder": {
+    "id": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "format": "ONNX FP32",
+    "provider": "CPUExecutionProvider",
+    "dimensions": 384,
+    "max_tokens": 256,
+    "truncated_descriptions": {
+      "train": 80,
+      "validation": 18
+    },
+    "pooling": "attention-masked mean and L2 normalization"
+  },
+  "routine": {
+    "package_id": "com.weather.Weather",
+    "title": "The Weather Channel - Radar",
+    "scope": "Observed location labels only, not a full app permission review.",
+    "requests": [
+      "approximate location (network-based)",
+      "precise location (GPS and network-based)"
+    ],
+    "result": {
+      "score": 0.0,
+      "risk_level": "Low",
+      "evaluated_permissions": [
+        {
+          "permission": "location",
+          "label": "Location",
+          "expected_probability": 0.7083602547645569,
+          "weight": 0.8,
+          "flagged": false,
+          "points": 0.0,
+          "reason": null
+        }
+      ],
+      "flags": [],
+      "unsupported_permissions": [],
+      "category_allowlist": {
+        "category": "weather",
+        "flags": []
+      }
+    }
+  },
+  "harmless_mismatch": {
+    "scope": "Same description with two synthetic requests. This is not a claim about the real app.",
+    "synthetic_requests": [
+      "android.permission.READ_CONTACTS",
+      "android.permission.RECORD_AUDIO"
+    ],
+    "result": {
+      "score": 77.1,
+      "risk_level": "High",
+      "evaluated_permissions": [
+        {
+          "permission": "read_contacts",
+          "label": "Read contacts",
+          "expected_probability": 0.18866105377674103,
+          "weight": 0.95,
+          "flagged": true,
+          "points": 77.0771998912096,
+          "reason": "Contact-reading access can reveal names and contact details stored on the device. The pilot model assigned this capability an estimated likelihood of 18.9% given the description."
+        },
+        {
+          "permission": "microphone",
+          "label": "Microphone",
+          "expected_probability": 0.49474865198135376,
+          "weight": 0.9,
+          "flagged": true,
+          "points": 45.47262132167816,
+          "reason": "Microphone access lets an app capture nearby sound. The pilot model assigned this capability an estimated likelihood of 49.5% given the description."
+        },
+        {
+          "permission": "location",
+          "label": "Location",
+          "expected_probability": 0.7083602547645569,
+          "weight": 0.8,
+          "flagged": false,
+          "points": 0.0,
+          "reason": null
+        }
+      ],
+      "flags": [
+        {
+          "permission": "read_contacts",
+          "label": "Read contacts",
+          "expected_probability": 0.18866105377674103,
+          "weight": 0.95,
+          "flagged": true,
+          "points": 77.0771998912096,
+          "reason": "Contact-reading access can reveal names and contact details stored on the device. The pilot model assigned this capability an estimated likelihood of 18.9% given the description."
+        },
+        {
+          "permission": "microphone",
+          "label": "Microphone",
+          "expected_probability": 0.49474865198135376,
+          "weight": 0.9,
+          "flagged": true,
+          "points": 45.47262132167816,
+          "reason": "Microphone access lets an app capture nearby sound. The pilot model assigned this capability an estimated likelihood of 49.5% given the description."
+        }
+      ],
+      "unsupported_permissions": [],
+      "category_allowlist": {
+        "category": "weather",
+        "flags": [
+          "microphone",
+          "read_contacts"
+        ]
+      }
+    }
+  },
+  "checks": [
+    "alias deduplication",
+    "unsupported-only input",
+    "empty list",
+    "exact probability cutoff",
+    "source lookup",
+    "routine Low",
+    "synthetic High",
+    "category baseline"
+  ]
+}

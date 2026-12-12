@@ -1,0 +1,125 @@
+{
+  "dataset_version": "pilot-v1",
+  "source_rows": 120,
+  "clean_rows": 120,
+  "exclusions": {},
+  "developer_groups": 106,
+  "split_groups": 106,
+  "seed": 42,
+  "candidate_splits": 2000,
+  "near_duplicate_word_trigram_jaccard": 0.8,
+  "near_duplicate_pairs": [],
+  "overlap_checks": {
+    "package": 0,
+    "developer_key": 0,
+    "normalized_description": 0,
+    "near_duplicate_pair_crossings": 0
+  },
+  "source_sha256": "0bd1ccd8e17999a1611d049fbfda76344ce92c40c914530c585c4ee5cfc070a6",
+  "label_rules_sha256": "81714fbb2fb223980648f5e155595381dbde2d7aed10520cba043a82b1bd7921",
+  "splits": {
+    "train": {
+      "rows": 84,
+      "developers": 72,
+      "positives": {
+        "camera": 47,
+        "microphone": 42,
+        "location": 38,
+        "read_contacts": 26,
+        "read_calendar": 13,
+        "display_overlay": 20
+      },
+      "negatives": {
+        "camera": 37,
+        "microphone": 42,
+        "location": 46,
+        "read_contacts": 58,
+        "read_calendar": 71,
+        "display_overlay": 64
+      },
+      "search_categories": {
+        "Tools": 7,
+        "Games": 8,
+        "Weather": 6,
+        "Photography": 7,
+        "Shopping": 5,
+        "Music": 7,
+        "Productivity": 7,
+        "Finance": 6,
+        "Education": 8,
+        "Social": 7,
+        "Communication": 7,
+        "Health": 9
+      },
+      "sha256": "9025f23575f8545c4c4bb277f461b0762b45e7f80eb5f6fac268dc471ac5e474"
+    },
+    "validation": {
+      "rows": 18,
+      "developers": 17,
+      "positives": {
+        "camera": 10,
+        "microphone": 9,
+        "location": 11,
+        "read_contacts": 5,
+        "read_calendar": 4,
+        "display_overlay": 5
+      },
+      "negatives": {
+        "camera": 8,
+        "microphone": 9,
+        "location": 7,
+        "read_contacts": 13,
+        "read_calendar": 14,
+        "display_overlay": 13
+      },
+      "search_categories": {
+        "Shopping": 3,
+        "Finance": 3,
+        "Games": 1,
+        "Social": 1,
+        "Productivity": 2,
+        "Photography": 1,
+        "Education": 1,
+        "Music": 1,
+        "Weather": 3,
+        "Communication": 2
+      },
+      "sha256": "264fe3c49d4009bee6a2700ff64611ff53cf8eb54e97444c6df5aaef8dd805f5"
+    },
+    "test": {
+      "rows": 18,
+      "developers": 17,
+      "positives": {
+        "camera": 10,
+        "microphone": 9,
+        "location": 10,
+        "read_contacts": 6,
+        "read_calendar": 4,
+        "display_overlay": 4
+      },
+      "negatives": {
+        "camera": 8,
+        "microphone": 9,
+        "location": 8,
+        "read_contacts": 12,
+        "read_calendar": 14,
+        "display_overlay": 14
+      },
+      "search_categories": {
+        "Tools": 3,
+        "Music": 2,
+        "Education": 1,
+        "Games": 1,
+        "Photography": 2,
+        "Finance": 1,
+        "Health": 1,
+        "Communication": 1,
+        "Shopping": 2,
+        "Productivity": 1,
+        "Social": 2,
+        "Weather": 1
+      },
+      "sha256": "9fe30b98b43813dfe04758efc0c77e1e863696abf81e6d4896ccd08ed500da01"
+    }
+  }
+}

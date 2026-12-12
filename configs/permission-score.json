@@ -1,0 +1,75 @@
+﻿{
+  "mismatch_probability": 0.5,
+  "risk_levels": {
+    "medium": 25,
+    "high": 55
+  },
+  "labels": {
+    "camera": {
+      "display": "Camera",
+      "weight": 0.85,
+      "aliases": [
+        "CAMERA",
+        "take pictures and videos"
+      ],
+      "reason": "Camera access lets an app take pictures or record video."
+    },
+    "microphone": {
+      "display": "Microphone",
+      "weight": 0.9,
+      "aliases": [
+        "RECORD_AUDIO",
+        "record audio"
+      ],
+      "reason": "Microphone access lets an app capture nearby sound."
+    },
+    "location": {
+      "display": "Location",
+      "weight": 0.8,
+      "aliases": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "approximate location (network-based)",
+        "precise location (GPS and network-based)"
+      ],
+      "reason": "Location access can reveal where the device is. The model combines approximate and precise location."
+    },
+    "read_contacts": {
+      "display": "Read contacts",
+      "weight": 0.95,
+      "aliases": [
+        "READ_CONTACTS",
+        "read your contacts"
+      ],
+      "reason": "Contact-reading access can reveal names and contact details stored on the device."
+    },
+    "read_calendar": {
+      "display": "Read calendar",
+      "weight": 0.85,
+      "aliases": [
+        "READ_CALENDAR",
+        "read calendar events plus confidential information"
+      ],
+      "reason": "Calendar-reading access can reveal event titles, times, and other calendar details."
+    },
+    "display_overlay": {
+      "display": "Display overlay",
+      "weight": 0.95,
+      "aliases": [
+        "SYSTEM_ALERT_WINDOW",
+        "draw over other apps"
+      ],
+      "reason": "Overlay access lets an app display content on top of other apps."
+    }
+  },
+  "category_allowlists": {
+    "weather": [
+      "location"
+    ],
+    "photography": [
+      "camera",
+      "microphone",
+      "location"
+    ]
+  }
+}

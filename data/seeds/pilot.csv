@@ -1,0 +1,121 @@
+package_id,seed_category,query,search_rank,store_category
+app.missiontools.android.unitconverterultimate,Tools,unit converter tools,1,Productivity
+com.androidapps.unitconverter,Tools,unit converter tools,2,Tools
+com.unitzconverter,Tools,unit converter tools,3,Tools
+com.defiantapp.unitconvertercom.defiantapp.unitconverter,Tools,unit converter tools,4,Tools
+yellowtreesoftware.usconverter,Tools,unit converter tools,5,Tools
+kr.aboy.unit,Tools,unit converter tools,9,Tools
+et.unit.converter.calculator.pro,Tools,unit converter tools,10,Tools
+com.crecode.unit_converter,Tools,unit converter tools,11,Tools
+com.corevecta.convertvecta,Tools,unit converter tools,12,Tools
+com.apps.edifice.unit.converter.measurements.app,Tools,unit converter tools,13,Tools
+com.droid4you.application.wallet,Finance,budget tracker finance,1,Finance
+com.realbyteapps.moneymanagerfree,Finance,budget tracker finance,2,Finance
+com.dynaweb.budgettracker,Finance,budget tracker finance,3,Finance
+com.freeman.moneymanager,Finance,budget tracker finance,4,Finance
+com.thebudgetingapp.thebudgetingapp,Finance,budget tracker finance,5,Finance
+com.beyondbudget,Finance,budget tracker finance,9,Finance
+com.everydollar.android,Finance,budget tracker finance,10,Finance
+com.budget.cloud,Finance,budget tracker finance,11,Finance
+com.pocketguard.android.app,Finance,budget tracker finance,12,Finance
+moneytracker.expensetracker.budgetplanner.spendingtracker,Finance,budget tracker finance,13,Finance
+com.commsource.beautyplus,Photography,photo editor camera,1,Photography
+com.cyberlink.youperfect,Photography,photo editor camera,2,Photography
+com.adobe.psmobile,Photography,photo editor camera,3,Photography
+com.lensa.app,Photography,photo editor camera,4,Photography
+com.picsart.studio,Photography,photo editor camera,5,Photography
+com.neuralprisma,Photography,photo editor camera,9,Photography
+photo.editor.photoeditor.photoeditorpro,Photography,photo editor camera,10,Photography
+com.vsco.cam,Photography,photo editor camera,11,Photography
+com.canva.editor,Photography,photo editor camera,12,Art & Design
+com.cyworld.camera,Photography,photo editor camera,13,Photography
+com.easybrain.jigsaw.puzzles,Games,offline puzzle games,1,Puzzle
+com.block.juggle,Games,offline puzzle games,2,Puzzle
+com.unicostudio.braintest,Games,offline puzzle games,3,Trivia
+com.bandagames.mpuzzle.gp,Games,offline puzzle games,4,Puzzle
+com.king.candycrushsaga,Games,offline puzzle games,5,Casual
+com.vitastudio.mahjong,Games,offline puzzle games,9,Board
+com.dreamgames.royalkingdom,Games,offline puzzle games,10,Puzzle
+com.zynga.pottermatch,Games,offline puzzle games,11,Puzzle
+com.abi.foodpop,Games,offline puzzle games,12,Puzzle
+com.weplaydots.twodotsandroid,Games,offline puzzle games,13,Board
+com.linkedin.android,Social,social network community,1,Business
+com.facebook.katana,Social,social network community,2,Social
+com.vkontakte.android,Social,social network community,3,Social
+com.clubhouse.app,Social,social network community,4,Social
+com.instagram.android,Social,social network community,5,Social
+com.tellm.android.app,Social,social network community,9,Social
+com.mewe,Social,social network community,10,Social
+com.tumblr,Social,social network community,11,Social
+ru.ok.android,Social,social network community,12,Social
+com.facebook.lite,Social,social network community,13,Social
+com.facebook.orca,Communication,messenger chat,1,Communication
+com.facebook.talk,Communication,messenger chat,2,Communication
+com.google.android.apps.dynamite,Communication,messenger chat,3,Business
+com.whatsapp,Communication,messenger chat,4,Communication
+com.google.android.apps.messaging,Communication,messenger chat,5,Communication
+com.kakao.talk,Communication,messenger chat,9,Communication
+com.whatsapp.w4b,Communication,messenger chat,10,Communication
+jp.naver.line.android,Communication,messenger chat,11,Communication
+com.vk.im,Communication,messenger chat,12,Social
+org.telegram.messenger,Communication,messenger chat,13,Communication
+com.google.android.apps.tasks,Productivity,task manager productivity,1,Productivity
+com.microsoft.todos,Productivity,task manager productivity,2,Productivity
+com.todoist,Productivity,task manager productivity,3,Productivity
+com.anydo,Productivity,task manager productivity,4,Productivity
+todolist.scheduleplanner.dailyplanner.todo.reminders,Productivity,task manager productivity,5,Productivity
+com.to_do_list_studio.uptodo,Productivity,task manager productivity,9,Productivity
+com.weekly.app,Productivity,task manager productivity,10,Productivity
+com.prosper.routines.todo.productive.fabulous.habits.selfcare,Productivity,task manager productivity,11,Productivity
+com.ticktick.task,Productivity,task manager productivity,12,Productivity
+com.google.android.calendar,Productivity,task manager productivity,13,Productivity
+com.hevy,Health,fitness workout tracker,1,Health & Fitness
+com.lyfta,Health,fitness workout tracker,2,Health & Fitness
+com.mapmyfitness.android2,Health,fitness workout tracker,3,Health & Fitness
+io.strongapp.strong,Health,fitness workout tracker,4,Health & Fitness
+com.google.android.apps.fitness,Health,fitness workout tracker,5,Health & Fitness
+sp.repcount,Health,fitness workout tracker,9,Health & Fitness
+com.sec.android.app.shealth,Health,fitness workout tracker,10,Health & Fitness
+com.strava,Health,fitness workout tracker,11,Health & Fitness
+com.yurikoshiishi.workoutwise,Health,fitness workout tracker,12,Health & Fitness
+je.fit,Health,fitness workout tracker,13,Health & Fitness
+com.duolingo,Education,language learning education,1,Education
+com.unacademy.antonio,Education,language learning education,2,Education
+com.babbel.mobile.android.en,Education,language learning education,3,Education
+com.selabs.speak,Education,language learning education,4,Education
+com.languagedrops.drops.international,Education,language learning education,5,Education
+us.nobarriers.elsa,Education,language learning education,9,Education
+com.moymer.falou,Education,language learning education,10,Education
+com.funeasylearn.english,Education,language learning education,11,Education
+com.pronunciatorllc.bluebird,Education,language learning education,12,Education
+com.bunpoapp,Education,language learning education,13,Education
+com.ebay.mobile,Shopping,online shopping,1,Shopping
+com.alibaba.aliexpresshd,Shopping,online shopping,2,Shopping
+com.flipkart.android,Shopping,online shopping,3,Shopping
+com.bestbuy.android,Shopping,online shopping,4,Shopping
+com.amazon.mShop.android.shopping,Shopping,online shopping,5,Shopping
+com.target.ui,Shopping,online shopping,9,Shopping
+com.kohls.mcommerce.opal,Shopping,online shopping,10,Shopping
+com.walmart.android,Shopping,online shopping,11,Shopping
+com.meesho.supply,Shopping,online shopping,12,Shopping
+com.jumia.android,Shopping,online shopping,13,Shopping
+com.weather.Weather,Weather,weather forecast,1,Weather
+life.channel.accurate.local.weather.forecast,Weather,weather forecast,2,Weather
+com.windyty.android,Weather,weather forecast,3,Weather
+com.accuweather.android,Weather,weather forecast,4,Weather
+com.wftab.weather.forecast,Weather,weather forecast,5,Weather
+com.yahoo.mobile.client.android.weather,Weather,weather forecast,9,Weather
+cz.ackee.ventusky,Weather,weather forecast,10,Weather
+com.handmark.expressweather,Weather,weather forecast,11,Weather
+com.inmobi.weather,Weather,weather forecast,12,Weather
+live.weather.vitality.local.channel.forecast,Weather,weather forecast,13,Weather
+com.google.android.apps.youtube.music,Music,music player streaming,1,Music & Audio
+com.spotify.music,Music,music player streaming,2,Music & Audio
+com.apple.android.music,Music,music player streaming,3,Music & Audio
+com.amazon.mp3,Music,music player streaming,4,Music & Audio
+com.soundcloud.android,Music,music player streaming,5,Music & Audio
+com.dywx.larkplayer,Music,music player streaming,9,Music & Audio
+com.audiomack,Music,music player streaming,10,Music & Audio
+deezer.android.app,Music,music player streaming,11,Music & Audio
+com.sec.android.app.music,Music,music player streaming,12,Music & Audio
+com.aspiro.tidal,Music,music player streaming,13,Music & Audio

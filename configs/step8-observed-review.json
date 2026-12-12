@@ -1,0 +1,50 @@
+﻿[
+  {
+    "package_id": "com.picsart.studio",
+    "permission": "camera",
+    "review": "mismatch",
+    "evidence": "Description discusses generation, editing, and uploading media, with no described in-app capture feature."
+  },
+  {
+    "package_id": "com.picsart.studio",
+    "permission": "microphone",
+    "review": "uncertain",
+    "evidence": "Chat-based creative workflow does not specify whether prompts can be spoken, and video editing alone does not establish capture."
+  },
+  {
+    "package_id": "com.picsart.studio",
+    "permission": "read_contacts",
+    "review": "mismatch",
+    "evidence": "Sharing sessions and community features do not describe access to the device address book."
+  },
+  {
+    "package_id": "com.weather.Weather",
+    "permission": "location",
+    "review": "supported",
+    "evidence": "Local and neighborhood forecasts and weather alerts support location as a capability."
+  },
+  {
+    "package_id": "com.weather.Weather",
+    "permission": "read_calendar",
+    "review": "mismatch",
+    "evidence": "Forecasts and planning are described, with no calendar integration or reading of events stated."
+  },
+  {
+    "package_id": "com.yahoo.mobile.client.android.weather",
+    "permission": "location",
+    "review": "supported",
+    "evidence": "Weather and backgrounds that match current location support the location capability."
+  },
+  {
+    "package_id": "com.yahoo.mobile.client.android.weather",
+    "permission": "display_overlay",
+    "review": "mismatch",
+    "evidence": "In-app interface and opt-in notifications are described without displaying over other apps."
+  },
+  {
+    "package_id": "life.channel.accurate.local.weather.forecast",
+    "permission": "location",
+    "review": "supported",
+    "evidence": "The localized forecast and current-location feature support location as a capability."
+  }
+]
