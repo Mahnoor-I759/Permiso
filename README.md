@@ -1,6 +1,8 @@
 # Permiso
 ## PermissionWatch demo
 
+[Demo inputs](demo-inputs/) contains the sample ZIPs, QR images, URL text, and links to the two tested APKs.
+
 From the project folder, start the local demo in PowerShell.
 
     .\.venv\Scripts\python.exe -m streamlit run scripts/streamlit_app.py --server.address 127.0.0.1 --server.port 8501

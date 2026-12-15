@@ -1,0 +1,8 @@
+Clean comparison
+https://example.com/
+
+Phishing-style URL structure
+http://account-check.example.org@example.com:8080/login
+
+APK download path and another host in a query parameter
+https://example.com/update.apk?next=https%3A%2F%2Fexample.org%2Fsignin
