@@ -2,15 +2,21 @@
 import json
 import re
 
+import altair as alt
 import streamlit as st
 
+from apk_code_model import assess_code_context
+from apk_code_scan import inspect_code
 from apk_manifest import APK_LIMIT, inspect_apk
+from dashboard_views import capability_matrix, show_evaluation, show_evidence_cards, show_summary
 from demo_mismatch import ADDED_REQUESTS, ROUTINE_ID, ROUTINE_REQUESTS
+from link_inspection import classify_qr_payload, classify_url, decode_qr
+from permission_report import build_report
 from permission_scoring import score_permissions
-from score_permissions import ROOT, load_scorer, predict_description
+from score_permissions import CONFIG, ROOT, load_scorer, predict_description
 from zip_inspector import inspect_zip
 
-st.set_page_config(page_title="PermissionWatch", layout="centered")
+st.set_page_config(page_title="PermissionWatch", layout="wide")
 cached_scorer = st.cache_resource(load_scorer)
 
 
@@ -36,17 +42,131 @@ def show_apk_inventory(inventory):
     return [row["permission"] for row in inventory["permissions"]]
 
 
-st.title("PermissionWatch")
-st.write("Check how well an app’s requested permissions fit its description.")
-mode = st.radio("Input", ["Paste permissions", "Upload APK", "Inspect ZIP"], horizontal=True)
+def show_link_result(result):
+    with st.container(border=True):
+        st.markdown(f'**{result["classification"]}**')
+        if "host" in result:
+            st.text(result["host"])
+        for reason in result["reasons"]:
+            st.write(reason)
+
+
+def show_code_scan(scan):
+    st.subheader("Sensitive code findings")
+    if scan.get("error"):
+        st.warning(scan["error"])
+        return
+    st.caption(
+        f'{scan["dex_files"]} DEX files scanned. Direct calls show what bundled code can try. '
+        "Actual access and data collection require runtime evidence."
+    )
+    context = scan["context"]
+    if not context:
+        if not scan["dex_files"]:
+            st.warning("The APK contains no root DEX files to scan.")
+        else:
+            st.info("No direct calls to the monitored APIs were found.")
+        return
+
+    data = alt.Data(values=context)
+    calls = alt.Chart(data).mark_bar(color="#14758a", cornerRadiusEnd=4).encode(
+        x=alt.X("call_sites:Q", title="Direct calls", axis=alt.Axis(tickMinStep=1)),
+        y=alt.Y("category:N", title=None, sort="-x"),
+        tooltip=["category:N", "call_sites:Q"],
+    ).properties(title="Calls in bundled code")
+    assessment = [row for row in context if row["similarity_margin"] is not None]
+    if assessment:
+        calls_panel, model_panel = st.columns(2)
+        calls_panel.altair_chart(calls, width="stretch")
+        model = alt.Chart(alt.Data(values=assessment)).mark_bar().encode(
+            x=alt.X("similarity_margin:Q", title="Cosine similarity margin"),
+            y=alt.Y("category:N", title=None),
+            color=alt.Color(
+                "description_alignment:N", title="Description fit",
+                scale=alt.Scale(domain=["Weak", "Stronger"], range=["#b25a20", "#14758a"]),
+            ),
+            tooltip=["category:N", "description_alignment:N", "similarity_margin:Q"],
+        ).properties(title="MiniLM description fit")
+        model_panel.altair_chart(model, width="stretch")
+        st.caption("The margin compares the description with capability examples and unrelated examples. It is a heuristic similarity score.")
+    else:
+        st.altair_chart(calls, width="stretch")
+        st.caption("Description fit is unavailable. The model needs an app description and its local files.")
+
+    show_evidence_cards(scan)
+
+
+st.html("""
+<style>
+    .stMainBlockContainer { max-width: 72rem; padding-top: 3rem; }
+    .pw-header {
+        border-radius: 1rem;
+        padding: clamp(1.4rem, 4vw, 2.8rem);
+        margin-bottom: 0.75rem;
+        background: linear-gradient(115deg, #101d33, #164156);
+        color: #f1f7fa;
+    }
+    .pw-header h1 { margin: 0; padding: 0; color: inherit; }
+    .pw-header p { margin: 0.5rem 0 0; color: #d1e6ed; }
+    .pw-icon { color: #73e9c3; margin-right: 0.2em; }
+</style>
+<header class="pw-header">
+    <h1><span aria-hidden="true" class="pw-icon">◈</span> PermissionWatch</h1>
+    <p>Review Android permissions and inspect URLs or QR codes locally.</p>
+</header>
+""")
+mode = st.segmented_control(
+    "Review method", ["Paste permissions", "Upload APK", "Inspect ZIP", "Links and QR", "Evaluation"],
+    default="Paste permissions", selection_mode="single",
+)
+if mode is None:
+    st.stop()
+if mode == "Evaluation":
+    show_evaluation(ROOT / "reports")
+    st.stop()
+if mode == "Links and QR":
+    st.caption("Checks URL text locally. Destination and reputation are unverified.")
+    url_panel, qr_panel = st.columns(2)
+    with url_panel.container(border=True):
+        st.subheader("Inspect a URL")
+        with st.form("url_inspection"):
+            url = st.text_input("HTTP or HTTPS URL", placeholder="https://example.com")
+            submitted = st.form_submit_button("Classify URL", type="primary")
+        if submitted:
+            show_link_result(classify_url(url))
+    with qr_panel.container(border=True):
+        st.subheader("Decode a QR code")
+        uploaded = st.file_uploader("QR image", type=["png", "jpg", "jpeg", "webp"], max_upload_size=5)
+    if uploaded is not None:
+        try:
+            payloads = decode_qr(uploaded.getvalue())
+        except (ValueError, ImportError) as exc:
+            st.error(f"Could not decode the QR image. {exc}")
+        else:
+            if not payloads:
+                st.info("No QR code found in the image.")
+            for payload in payloads:
+                if not payload.strip().upper().startswith("WIFI:"):
+                    st.text(payload)
+                show_link_result(classify_qr_payload(payload))
+    st.stop()
+
 entries = []
+apk_bytes = None
 if mode == "Paste permissions":
-    a, b = st.columns(2)
-    a.button("Load routine weather example", on_click=example, args=(False,))
-    b.button("Load simulated mismatch", on_click=example, args=(True,))
-    st.caption("Both examples use the same weather description. The simulated case adds contacts and microphone access.")
-    description = st.text_area("App description", key="description", height=170)
-    permissions = st.text_area("Requested permissions", key="permissions", placeholder="android.permission.CAMERA", help="Use one permission per line or separate entries with commas.")
+    with st.container(border=True):
+        st.subheader("Try an example")
+        st.caption("Compare a weather app’s routine permissions with the same app requesting contacts and microphone access.")
+        a, b = st.columns(2)
+        a.button("Load routine weather example", on_click=example, args=(False,), width="stretch")
+        b.button("Load simulated mismatch", on_click=example, args=(True,), width="stretch")
+    context_panel, permissions_panel = st.columns([3, 2])
+    description = context_panel.text_area("App description", key="description", height=190)
+    permissions = permissions_panel.text_area(
+        "Requested permissions", key="permissions", height=190,
+        placeholder="android.permission.CAMERA",
+        help="Use one permission per line or separate entries with commas.",
+    )
     entries = [item.strip() for item in re.split(r"[,\n;]", permissions) if item.strip()]
 elif mode == "Upload APK":
     uploaded = st.file_uploader("Android package", type=["apk"], max_upload_size=50)
@@ -55,8 +175,10 @@ elif mode == "Upload APK":
         try:
             if uploaded.size > APK_LIMIT:
                 raise ValueError("APK exceeds the 50 MiB limit.")
-            inventory = inspect_apk(uploaded.getvalue())
+            data = uploaded.getvalue()
+            inventory = inspect_apk(data)
             entries = show_apk_inventory(inventory)
+            apk_bytes = data
         except ValueError as exc:
             st.error(str(exc))
 else:
@@ -69,7 +191,10 @@ else:
         st.error(str(exc))
         st.stop()
     st.subheader("ZIP inspection")
-    st.write(f'{report["entries"]:,} entries ? {report["declared_bytes"]:,} declared bytes across inspected ZIP levels')
+    entries_metric, size_metric, findings_metric = st.columns(3)
+    entries_metric.metric("Archive entries", f'{report["entries"]:,}', border=True)
+    size_metric.metric("Declared bytes", f'{report["declared_bytes"]:,}', border=True)
+    findings_metric.metric("Static findings", len(report["findings"]), border=True)
     if report["findings"]:
         st.dataframe(report["findings"], hide_index=True)
     else:
@@ -87,34 +212,97 @@ else:
     description = st.text_area(
         "Embedded app description (optional)", key=f'zip-description-{uploaded.file_id}-{selected}', height=150,
     )
-if st.button("Check permissions", type="primary"):
+action = "Scan APK" if mode == "Upload APK" else "Check permissions"
+if st.button(action, key="run_review", type="primary", width="stretch"):
+    if not entries and apk_bytes is None:
+        st.warning("Provide declared permissions or upload an APK.")
+        st.stop()
+    scoring = None
+    scoring_note = None
+    scorer = None
+    code_scan = None
+    if apk_bytes is not None:
+        try:
+            with st.spinner("Scanning bundled Android bytecode…"):
+                code_scan = inspect_code(apk_bytes)
+        except ValueError as exc:
+            code_scan = {"error": str(exc)}
     if not entries:
-        st.warning("Provide a permission list or select an APK with declared permissions.")
-    elif not description.strip():
-        st.info("Description missing. Permissions are available for review. Mismatch score unavailable.")
-    else:
+        scoring_note = "No declared permissions were supplied for mismatch scoring."
+    elif description.strip():
         try:
             scorer = cached_scorer()
             probabilities = predict_description(description, scorer)
-            report = score_permissions(probabilities, entries, scorer[1])
+            scoring = score_permissions(probabilities, entries, scorer[1])
         except (OSError, ValueError, RuntimeError) as exc:
             st.error(f"Unable to load or run the local model. {exc}")
-        else:
-            st.subheader("Permission report")
-            if report["score"] is not None:
-                st.metric("Mismatch score", f'{report["score"]:.1f} / 100', help="The highest sensitivity-weighted mismatch among supported permissions.")
-                st.write(f'**Review priority** · {report["risk_level"]}')
-                if report["flags"]:
-                    for flag in report["flags"]:
-                        st.markdown(f'**{flag["label"]}** · {flag["points"]:.1f} points')
-                        st.write(flag["reason"])
-                else:
-                    st.success("No mismatch flagged among the supported permissions supplied.")
-                st.caption("The pilot evaluates six capabilities using the first 256 tokens of the description.")
-            else:
-                st.info("No supplied permission matches the six pilot capabilities. A score is unavailable.")
-            if report["unsupported_permissions"]:
-                st.markdown("**Unscored permissions**")
-                for item in report["unsupported_permissions"]:
-                    st.text(item["input"])
+            scoring_note = "The local scorer was unavailable."
+    else:
+        scoring_note = "A description is required to calculate a mismatch score."
+    if code_scan and "error" not in code_scan:
+        if scorer is None and description.strip() and code_scan["call_counts"]:
+            try:
+                scorer = cached_scorer()
+            except (OSError, ValueError, RuntimeError):
+                pass
+        try:
+            code_scan = assess_code_context(code_scan, description, scorer, entries)
+        except (OSError, ValueError, RuntimeError):
+            code_scan = assess_code_context(code_scan, description, None, entries)
+    report = build_report(entries, scoring, scoring_note, code_scan)
 
+    policy = scorer[1] if scorer else json.loads(CONFIG.read_text(encoding="utf-8-sig"))
+    source_label = "Supplied permissions" if mode == "Paste permissions" else "Declared in manifest"
+    report["capability_matrix"] = capability_matrix(report, policy, source_label)
+    st.divider()
+    show_summary(report, policy)
+    permissions_tab, code_tab, report_tab = st.tabs(["Permissions", "Code scan", "Report"])
+    with permissions_tab:
+        st.subheader("Capability matrix")
+        st.dataframe(report["capability_matrix"], hide_index=True, width="stretch")
+        st.caption("Code coverage and description fit are shown only where the checks could evaluate them.")
+        if scoring and scoring["score"] is not None:
+            for flag in scoring["flags"]:
+                with st.container(border=True):
+                    st.markdown(f'**{flag["label"]}** · {flag["points"]:.1f} points')
+                    st.write(flag["reason"])
+            if not scoring["flags"]:
+                st.success("No mismatch flagged among the supported permissions supplied.")
+            with st.expander("Scored permissions"):
+                st.caption("Expected likelihood is estimated from the first 256 tokens of the description.")
+                likelihoods = alt.Chart(alt.Data(values=scoring["evaluated_permissions"])).mark_bar().encode(
+                    x=alt.X("expected_probability:Q", title="Expected likelihood",
+                            scale=alt.Scale(domain=[0, 1]), axis=alt.Axis(format="%")),
+                    y=alt.Y("label:N", title=None, sort="x"),
+                    color=alt.condition("datum.flagged", alt.value("#b25a20"), alt.value("#14758a")),
+                    tooltip=[alt.Tooltip("label:N", title="Permission"),
+                             alt.Tooltip("expected_probability:Q", title="Expected likelihood", format=".1%"),
+                             alt.Tooltip("points:Q", title="Mismatch points", format=".1f")],
+                )
+                cutoff = alt.Chart(alt.Data(values=[
+                    {"cutoff": policy["mismatch_probability"]},
+                ])).mark_rule(strokeDash=[4, 4]).encode(x="cutoff:Q")
+                st.altair_chart(likelihoods + cutoff, width="stretch")
+                st.caption("The dashed line marks the mismatch threshold.")
+                st.table([
+                    {"Permission": item["label"], "Expected likelihood": f'{item["expected_probability"]:.1%}',
+                     "Mismatch points": f'{item["points"]:.1f}'}
+                    for item in scoring["evaluated_permissions"]
+                ])
+        else:
+            st.info("Mismatch score unavailable.")
+        if scoring and scoring["unsupported_permissions"]:
+            st.markdown("**Unscored permissions**")
+            for item in scoring["unsupported_permissions"]:
+                st.text(item["input"])
+    with code_tab:
+        if code_scan is not None:
+            show_code_scan(code_scan)
+        else:
+            st.info("Upload an APK to inspect its bundled bytecode.")
+    with report_tab:
+        st.subheader("Export review")
+        st.download_button(
+            "Download report (JSON)", json.dumps(report, indent=2, ensure_ascii=False),
+            file_name="permissionwatch-report.json", mime="application/json", on_click="ignore",
+        )

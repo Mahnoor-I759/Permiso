@@ -6,6 +6,7 @@ import zipfile
 from pathlib import PurePosixPath
 
 from apk_manifest import inspect_apk
+from link_inspection import classify_url
 
 ZIP_LIMIT = 25 * 1024 * 1024
 EXPANDED_LIMIT = 64 * 1024 * 1024
@@ -17,6 +18,8 @@ MAX_RATIO = 100
 ZIP_MAGIC = (b"PK\x03\x04", b"PK\x05\x06", b"PK\x07\x08")
 READ_ERRORS = (zipfile.BadZipFile, RuntimeError, NotImplementedError, OSError)
 ZIP_SUFFIXES = {".zip", ".apk", ".jar", ".docx", ".xlsx", ".pptx", ".odt", ".epub"}
+ACTIVE_SUFFIXES = {".bat", ".cmd", ".ps1", ".js", ".vbs", ".wsf", ".hta", ".lnk", ".url", ".desktop", ".docm", ".xlsm", ".pptm"}
+SHORTCUT_LIMIT = 4096
 
 
 def content_kind(header):
@@ -79,6 +82,8 @@ def inspect_zip(data):
                     flag(path, "High compression ratio", "Declared size is over 100 times the compressed size.")
                     continue
                 suffix = PurePosixPath(name).suffix.lower()
+                if suffix in ACTIVE_SUFFIXES:
+                    flag(path, "Active file type", f"The {suffix} extension is used for scripts, shortcuts, or macro-capable documents.")
                 try:
                     with archive.open(entry) as stream:
                         header = stream.read(16)
@@ -93,6 +98,14 @@ def inspect_zip(data):
                             flag(path, "File type mismatch", f"Extension {suffix or '(none)'} and header {kind or 'unknown'} differ.")
                         if kind == "executable header":
                             flag(path, "Executable header", "Header matches a Windows or ELF executable signature.")
+                        if suffix == ".url" and kind != "ZIP" and entry.file_size <= SHORTCUT_LIMIT:
+                            shortcut = header + stream.read(SHORTCUT_LIMIT + 1 - len(header))
+                            encoding = "utf-16" if shortcut.startswith((b"\xff\xfe", b"\xfe\xff")) else "utf-8-sig"
+                            match = re.search(r"^URL=(.+)$", shortcut.decode(encoding, errors="replace"), re.MULTILINE | re.IGNORECASE)
+                            if match:
+                                check = classify_url(match[1].strip())
+                                for reason in check["reasons"]:
+                                    flag(path, "Shortcut URL indicator", reason)
                         if kind != "ZIP" or suffix in ZIP_SUFFIXES - {".zip", ".apk"}:
                             continue
                         if depth >= MAX_DEPTH and suffix != ".apk":
