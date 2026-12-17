@@ -8,6 +8,8 @@ import altair as alt
 import streamlit as st
 
 from permission_scoring import normalize_permission
+from apk_code_scan import permission_usage
+from permission_report import MODEL_PERMISSIONS
 
 CODE_CAPABILITIES = {
     "Camera access": ("camera", "Opens a camera device to capture images or video."),
@@ -66,11 +68,14 @@ def show_summary(report, policy):
                 )
         with decision:
             st.caption("Review verdict")
-            color = {"Approve": "green", "Review": "orange", "Block": "red"}[report["verdict"]]
+            color = {"Approve": "green", "Review": "orange", "Escalate": "red"}[report["verdict"]]
             st.markdown(f'## :{color}[{report["verdict"]}]')
             if score is not None:
                 severity = scoring["risk_level"]
                 st.badge(f"{severity} permission mismatch", color={"Low": "green", "Medium": "orange", "High": "red"}[severity])
+            if report.get("review_priority"):
+                priority = report["review_priority"]
+                st.badge(f"{priority} evidence review priority", color={"Low": "green", "Medium": "orange", "High": "red"}[priority])
             for reason in report["verdict_reasons"]:
                 st.write(reason)
 
@@ -81,6 +86,7 @@ def capability_matrix(report, policy, source_label):
     permission_fit = {item["permission"]: item for item in scoring.get("evaluated_permissions", [])}
     scan = report["apk_code_scan"] or {}
     code_context = {item["category"]: item for item in scan.get("context", [])}
+    reviews = {item["permission"]: item for item in report.get("permission_reviews", [])}
     permission_code = {permission: category for category, (permission, _) in CODE_CAPABILITIES.items() if permission}
     rows = []
     capabilities = [
@@ -107,15 +113,21 @@ def capability_matrix(report, policy, source_label):
         else:
             found = "— No monitored call found"
 
-        if context and context["description_alignment"] != "Unavailable":
-            fit = "⚠ Weak code fit" if context["description_alignment"] == "Weak" else "✓ Stronger code fit"
-        elif permission in permission_fit:
+        if permission in permission_fit:
             evaluated = permission_fit[permission]
             status = "⚠ Mismatch" if evaluated["flagged"] else "✓ Expected"
             fit = f'{status} · {evaluated["expected_probability"]:.1%}'
+        elif context and context["description_alignment"] != "Unavailable":
+            fit = "⚠ Weak code fit" if context["description_alignment"] == "Weak" else "✓ Stronger code fit"
         else:
             fit = "— Unavailable"
-        rows.append({"Capability": label, source_label: declaration, "Found in code": found, "Fits description": fit})
+        review = reviews.get(permission)
+        if review:
+            found = review["code_usage"]["status"]
+        elif permission in MODEL_PERMISSIONS:
+            found = permission_usage(scan, MODEL_PERMISSIONS[permission])["status"]
+        rows.append({"Capability": label, source_label: declaration, "Used in code?": found,
+                     "Fits description": fit, "Review priority": review["priority"] if review else None})
     return rows
 
 
@@ -185,3 +197,38 @@ def show_evaluation(reports):
              "Exact-match accuracy": f'{heldout["results"][key]["exact_match_accuracy"]:.1%}'}
             for label, key in (("MiniLM", "minilm"), ("TF-IDF baseline", "tfidf"))
         ])
+    pilot_path = reports / "apk-review-pilot.json"
+    if not pilot_path.is_file():
+        return
+    st.divider()
+    st.subheader("Full APK review pilot")
+    try:
+        apk_pilot = json.loads(pilot_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        st.warning("The saved APK review pilot is unavailable.")
+        return
+    summary = apk_pilot["summary"]
+    first, second, third, fourth = st.columns(4)
+    first.metric("APK inspections", f'{summary["completed"]} / {summary["total_apps"]}', border=True)
+    second.metric("Scored apps", summary["with_scored_permissions"], border=True)
+    third.metric("Code scans completed", summary.get("code_scans_completed", 0), border=True)
+    fourth.metric("Changed verdicts", summary["changed_verdicts"], border=True)
+    st.caption(apk_pilot["method"])
+    st.dataframe([{
+        "App": row["package"], "Version": row["version"],
+        "Mismatch score": row.get("description_score"),
+        "Text verdict": row.get("description_verdict"),
+        "Evidence verdict": row.get("three_source_verdict"),
+        "Manual reference priority": row.get("reference_priority"),
+        "Text priority": row.get("description_priority"),
+        "Three-source priority": row.get("three_source_priority"),
+        "Code coverage": row.get("code_status", row.get("error")),
+    } for row in apk_pilot["apps"]], hide_index=True, width="stretch")
+    count = summary["comparable_apps"]
+    if count:
+        st.write(f'Description-only priority agrees on {summary["description_priority_agreement"]} of {count} '
+                 f'comparable apps. Three-source priority agrees on {summary["three_source_priority_agreement"]} of {count}.')
+    with st.expander("Failure case · A2DP Volume"):
+        st.write("Weather description · 80.5; Bluetooth and location description · 63.5; detailed contacts explanation · 59.3. "
+                 "The pilot still flags contacts even when the description explicitly explains it.")
+        st.caption("The APK and its static code evidence are identical across the three descriptions.")

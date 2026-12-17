@@ -1,0 +1,1123 @@
+{
+  "method": "Exploratory sample of public APKs. Human labels describe explicit support in source-based paraphrases. Reference priority applies the policy to those labels and the same observed static code evidence; it is not independent malware or runtime ground truth.",
+  "package_overlap_with_pilot_splits": {
+    "train": null,
+    "validation": [],
+    "test": null
+  },
+  "summary": {
+    "total_apps": 15,
+    "completed": 15,
+    "code_scans_completed": 15,
+    "with_scored_permissions": 13,
+    "comparable_apps": 11,
+    "description_priority_agreement": 3,
+    "three_source_priority_agreement": 4,
+    "changed_verdicts": 5
+  },
+  "apps": [
+    {
+      "package": "a2dp.Vol",
+      "version": 137,
+      "declared": 17,
+      "scored": 2,
+      "code_status": "1 DEX files",
+      "description_score": 63.5,
+      "description_priority": "High",
+      "description_verdict": "Escalate",
+      "three_source_priority": "High",
+      "three_source_verdict": "Escalate",
+      "reference_priority": "High",
+      "verdict_reasons": [
+        "Permission review reached high priority.",
+        "Read contacts declared, weak description fit, code evidence found. Example: Landroid/content/ContentResolver;->query in La2dp/Vol/service;->GetName(Ljava/lang/String;)Ljava/lang/String;.",
+        "Location declared, weak description fit, code evidence found. Example: Landroid/location/LocationManager;->removeUpdates in La2dp/Vol/StoreLoc;->clearLoc(Z)V.",
+        "Installed-app query call found in APK bytecode (description alignment weak)."
+      ],
+      "permissions": [
+        {
+          "label": "Read contacts",
+          "permission": "read_contacts",
+          "human_explained": false,
+          "model_explained": false,
+          "code_usage": {
+            "used": true,
+            "evidence": [
+              {
+                "api": "Landroid/content/ContentResolver;->query",
+                "caller": "La2dp/Vol/service;->GetName(Ljava/lang/String;)Ljava/lang/String;",
+                "dex": "classes.dex",
+                "offset_bytes": 98,
+                "source": "Provider URI reference and query in the same method (heuristic)"
+              }
+            ],
+            "status": "Found"
+          },
+          "priority": "High",
+          "reason": "Unexplained capability with a code match."
+        },
+        {
+          "label": "Location",
+          "permission": "location",
+          "human_explained": true,
+          "model_explained": false,
+          "code_usage": {
+            "used": true,
+            "evidence": [
+              {
+                "api": "Landroid/location/LocationManager;->removeUpdates",
+                "caller": "La2dp/Vol/StoreLoc;->clearLoc(Z)V",
+                "dex": "classes.dex",
+                "offset_bytes": 42,
+                "source": "Androguard API mapping (API 25)"
+              },
+              {
+                "api": "Landroid/location/LocationManager;->requestLocationUpdates",
+                "caller": "La2dp/Vol/StoreLoc;->registerListeners()V",
+                "dex": "classes.dex",
+                "offset_bytes": 72,
+                "source": "Androguard API mapping (API 25)"
+              },
+              {
+                "api": "Landroid/location/LocationManager;->requestLocationUpdates",
+                "caller": "La2dp/Vol/StoreLoc;->registerListeners()V",
+                "dex": "classes.dex",
+                "offset_bytes": 124,
+                "source": "Androguard API mapping (API 25)"
+              },
+              {
+                "api": "Landroid/location/LocationManager;->requestLocationUpdates",
+                "caller": "La2dp/Vol/StoreLoc;->registerListeners()V",
+                "dex": "classes.dex",
+                "offset_bytes": 170,
+                "source": "Androguard API mapping (API 25)"
+              },
+              {
+                "api": "Landroid/location/LocationManager;->removeUpdates",
+                "caller": "La2dp/Vol/StoreLoc;->finalize()V",
+                "dex": "classes.dex",
+                "offset_bytes": 68,
+                "source": "Androguard API mapping (API 25)"
+              },
+              {
+                "api": "Landroid/location/LocationManager;->getProviders",
+                "caller": "La2dp/Vol/StoreLoc;->grabGPS()V",
+                "dex": "classes.dex",
+                "offset_bytes": 36,
+                "source": "Androguard API mapping (API 25)"
+              },
+              {
+                "api": "Landroid/location/LocationManager;->getLastKnownLocation",
+                "caller": "La2dp/Vol/StoreLoc;->grabGPS()V",
+                "dex": "classes.dex",
+                "offset_bytes": 336,
+                "source": "Androguard API mapping (API 25)"
+              },
+              {
+                "api": "Landroid/location/LocationManager;->removeUpdates",
+                "caller": "La2dp/Vol/StoreLoc;->onDestroy()V",
+                "dex": "classes.dex",
+                "offset_bytes": 68,
+                "source": "Androguard API mapping (API 25)"
+              }
+            ],
+            "status": "Found"
+          },
+          "priority": "High",
+          "reason": "Unexplained capability with a code match."
+        }
+      ],
+      "code_scan_available": true
+    },
+    {
+      "package": "net.sourceforge.opencamera",
+      "version": 97,
+      "declared": 8,
+      "scored": 3,
+      "code_status": "2 DEX files",
+      "description_score": 46.6,
+      "description_priority": "Medium",
+      "description_verdict": "Review",
+      "three_source_priority": "High",
+      "three_source_verdict": "Escalate",
+      "reference_priority": "Low",
+      "verdict_reasons": [
+        "Permission review reached high priority.",
+        "Microphone declared, weak description fit, code evidence found. Example: Landroid/media/AudioRecord;->startRecording in Lnet/sourceforge/opencamera/AudioListener;-><init>(Lnet/sourceforge/opencamera/AudioListener$AudioListenerCallback;)V.",
+        "Clipboard read call found in APK bytecode (description alignment weak).",
+        "Sensor listener call found in APK bytecode (description alignment weak)."
+      ],
+      "permissions": [
+        {
+          "label": "Camera",
+          "permission": "camera",
+          "human_explained": true,
+          "model_explained": true,
+          "code_usage": {
+            "used": true,
+            "evidence": [
+              {
+                "api": "Landroid/hardware/Camera;->open",
+                "caller": "Lnet/sourceforge/opencamera/cameracontroller/CameraController1;-><init>(I Lnet/sourceforge/opencamera/cameracontroller/CameraController$ErrorCallback;)V",
+                "dex": "classes.dex",
+                "offset_bytes": 62,
+                "source": "Sensitive API fallback"
+              },
+              {
+                "api": "Landroid/hardware/camera2/CameraManager;->openCamera",
+                "caller": "Lnet/sourceforge/opencamera/cameracontroller/CameraController2;-><init>(Landroid/content/Context; I Ljava/lang/String; Ljava/util/Map; Lnet/sourceforge/opencamera/cameracontroller/CameraController$ErrorCallback; Lnet/sourceforge/opencamera/cameracontroller/CameraController$ErrorCallback;)V",
+                "dex": "classes.dex",
+                "offset_bytes": 582,
+                "source": "Sensitive API fallback"
+              }
+            ],
+            "status": "Found"
+          },
+          "priority": "Low",
+          "reason": "Explained capability with a code match."
+        },
+        {
+          "label": "Microphone",
+          "permission": "microphone",
+          "human_explained": true,
+          "model_explained": false,
+          "code_usage": {
+            "used": true,
+            "evidence": [
+              {
+                "api": "Landroid/media/AudioRecord;->startRecording",
+                "caller": "Lnet/sourceforge/opencamera/AudioListener;-><init>(Lnet/sourceforge/opencamera/AudioListener$AudioListenerCallback;)V",
+                "dex": "classes.dex",
+                "offset_bytes": 112,
+                "source": "Sensitive API fallback"
+              },
+              {
+                "api": "Landroid/media/MediaRecorder;->setAudioSource",
+                "caller": "Lnet/sourceforge/opencamera/preview/VideoProfile;->copyToMediaRecorder(Landroid/media/MediaRecorder;)V",
+                "dex": "classes.dex",
+                "offset_bytes": 12,
+                "source": "Sensitive API fallback"
+              }
+            ],
+            "status": "Found"
+          },
+          "priority": "High",
+          "reason": "Unexplained capability with a code match."
+        },
+        {
+          "label": "Location",
+          "permission": "location",
+          "human_explained": true,
+          "model_explained": true,
+          "code_usage": {
+            "used": true,
+            "evidence": [
+              {
+                "api": "Landroid/location/LocationManager;->getLastKnownLocation",
+                "caller": "Landroidx/appcompat/app/TwilightManager;->getLastKnownLocationForProvider(Ljava/lang/String;)Landroid/location/Location;",
+                "dex": "classes.dex",
+                "offset_bytes": 20,
+                "source": "Androguard API mapping (API 25)"
+              },
+              {
+                "api": "Landroid/location/LocationManager;->registerGnssStatusCallback",
+                "caller": "Landroidx/core/location/LocationManagerCompat$Api24Impl;->registerGnssStatusCallback(Landroid/location/LocationManager; Landroid/os/Handler; Ljava/util/concurrent/Executor; Landroidx/core/location/GnssStatusCompat$Callback;)Z",
+                "dex": "classes.dex",
+                "offset_bytes": 70,
+                "source": "Androguard API mapping (API 25)"
+              },
+              {
+                "api": "Landroid/location/LocationManager;->requestLocationUpdates",
+                "caller": "Landroidx/core/location/LocationManagerCompat$Api31Impl;->requestLocationUpdates(Landroid/location/LocationManager; Ljava/lang/String; Landroid/location/LocationRequest; Ljava/util/concurrent/Executor; Landroid/location/LocationListener;)V",
+                "dex": "classes.dex",
+                "offset_bytes": 0,
+                "source": "Sensitive API fallback"
+              },
+              {
+                "api": "Landroid/location/LocationManager;->removeUpdates",
+                "caller": "Landroidx/core/location/LocationManagerCompat$CancellableLocationListener;->cleanup()V",
+                "dex": "classes.dex",
+                "offset_bytes": 10,
+                "source": "Androguard API mapping (API 25)"
+              },
+              {
+                "api": "Landroid/location/LocationManager;->getLastKnownLocation",
+                "caller": "Landroidx/core/location/LocationManagerCompat;->getCurrentLocation(Landroid/location/LocationManager; Ljava/lang/String; Landroid/os/CancellationSignal; Ljava/util/concurrent/Executor; Landroidx/core/util/Consumer;)V",
+                "dex": "classes.dex",
+                "offset_bytes": 30,
+                "source": "Androguard API mapping (API 25)"
+              },
+              {
+                "api": "Landroid/location/LocationManager;->requestLocationUpdates",
+                "caller": "Landroidx/core/location/LocationManagerCompat;->getCurrentLocation(Landroid/location/LocationManager; Ljava/lang/String; Landroid/os/CancellationSignal; Ljava/util/concurrent/Executor; Landroidx/core/util/Consumer;)V",
+                "dex": "classes.dex",
+                "offset_bytes": 118,
+                "source": "Androguard API mapping (API 25)"
+              },
+              {
+                "api": "Landroid/location/LocationManager;->getProvider",
+                "caller": "Landroidx/core/location/LocationManagerCompat;->hasProvider(Landroid/location/LocationManager; Ljava/lang/String;)Z",
+                "dex": "classes.dex",
+                "offset_bytes": 48,
+                "source": "Androguard API mapping (API 25)"
+              },
+              {
+                "api": "Landroid/location/LocationManager;->addGpsStatusListener",
+                "caller": "Landroidx/core/location/LocationManagerCompat;->lambda$registerGnssStatusCallback$1(Landroid/location/LocationManager; Landroidx/core/location/LocationManagerCompat$GpsStatusTransport;)Ljava/lang/Boolean;",
+                "dex": "classes.dex",
+                "offset_bytes": 0,
+                "source": "Androguard API mapping (API 25)"
+              },
+              {
+                "api": "Landroid/location/LocationManager;->removeUpdates",
+                "caller": "Landroidx/core/location/LocationManagerCompat;->registerLocationListenerTransport(Landroid/location/LocationManager; Landroidx/core/location/LocationManagerCompat$LocationListenerTransport;)V",
+                "dex": "classes.dex",
+                "offset_bytes": 64,
+                "source": "Androguard API mapping (API 25)"
+              },
+              {
+                "api": "Landroid/location/LocationManager;->removeUpdates",
+                "caller": "Landroidx/core/location/LocationManagerCompat;->removeUpdates(Landroid/location/LocationManager; Landroidx/core/location/LocationListenerCompat;)V",
+                "dex": "classes.dex",
+                "offset_bytes": 108,
+                "source": "Androguard API mapping (API 25)"
+              },
+              {
+                "api": "Landroid/location/LocationManager;->removeUpdates",
+                "caller": "Landroidx/core/location/LocationManagerCompat;->removeUpdates(Landroid/location/LocationManager; Landroidx/core/location/LocationListenerCompat;)V",
+                "dex": "classes.dex",
+                "offset_bytes": 166,
+                "source": "Androguard API mapping (API 25)"
+              },
+              {
+                "api": "Landroid/location/LocationManager;->requestLocationUpdates",
+                "caller": "Landroidx/core/location/LocationManagerCompat;->requestLocationUpdates(Landroid/location/LocationManager; Ljava/lang/String; Landroidx/core/location/LocationRequestCompat; Landroidx/core/location/LocationListenerCompat; Landroid/os/Looper;)V",
+                "dex": "classes.dex",
+                "offset_bytes": 84,
+                "source": "Androguard API mapping (API 25)"
+              },
+              {
+                "api": "Landroid/location/LocationManager;->requestLocationUpdates",
+                "caller": "Landroidx/core/location/LocationManagerCompat;->requestLocationUpdates(Landroid/location/LocationManager; Ljava/lang/String; Landroidx/core/location/LocationRequestCompat; Ljava/util/concurrent/Executor; Landroidx/core/location/LocationListenerCompat;)V",
+                "dex": "classes.dex",
+                "offset_bytes": 122,
+                "source": "Androguard API mapping (API 25)"
+              },
+              {
+                "api": "Landroid/location/LocationManager;->removeUpdates",
+                "caller": "Lnet/sourceforge/opencamera/LocationSupplier;->freeLocationListeners()V",
+                "dex": "classes.dex",
+                "offset_bytes": 92,
+                "source": "Androguard API mapping (API 25)"
+              },
+              {
+                "api": "Landroid/location/LocationManager;->requestLocationUpdates",
+                "caller": "Lnet/sourceforge/opencamera/LocationSupplier;->setupLocationListener()Z",
+                "dex": "classes.dex",
+                "offset_bytes": 200,
+                "source": "Androguard API mapping (API 25)"
+              },
+              {
+                "api": "Landroid/location/LocationManager;->requestLocationUpdates",
+                "caller": "Lnet/sourceforge/opencamera/LocationSupplier;->setupLocationListener()Z",
+                "dex": "classes.dex",
+                "offset_bytes": 260,
+                "source": "Androguard API mapping (API 25)"
+              }
+            ],
+            "status": "Found"
+          },
+          "priority": "Low",
+          "reason": "Explained capability with a code match."
+        }
+      ],
+      "code_scan_available": true
+    },
+    {
+      "package": "org.fossify.contacts",
+      "version": 13,
+      "declared": 9,
+      "scored": 1,
+      "code_status": "2 DEX files",
+      "description_score": 54.2,
+      "description_priority": "Medium",
+      "description_verdict": "Review",
+      "three_source_priority": "High",
+      "three_source_verdict": "Escalate",
+      "reference_priority": "Low",
+      "verdict_reasons": [
+        "Permission review reached high priority.",
+        "Read contacts declared, weak description fit, code evidence found. Example: Landroid/content/ContentResolver;->query in Lorg/fossify/commons/extensions/W;->p(Landroid/content/Context;)I.",
+        "Location lookup call found in APK bytecode (No manifest declaration for ACCESS_COARSE_LOCATION or ACCESS_FINE_LOCATION)."
+      ],
+      "permissions": [
+        {
+          "label": "Read contacts",
+          "permission": "read_contacts",
+          "human_explained": true,
+          "model_explained": false,
+          "code_usage": {
+            "used": true,
+            "evidence": [
+              {
+                "api": "Landroid/content/ContentResolver;->query",
+                "caller": "Lorg/fossify/commons/extensions/W;->p(Landroid/content/Context;)I",
+                "dex": "classes.dex",
+                "offset_bytes": 42,
+                "source": "Provider URI reference and query in the same method (heuristic)"
+              },
+              {
+                "api": "Landroid/content/ContentResolver;->query",
+                "caller": "Lorg/fossify/commons/helpers/K;->N0(J)I",
+                "dex": "classes.dex",
+                "offset_bytes": 54,
+                "source": "Provider URI reference and query in the same method (heuristic)"
+              },
+              {
+                "api": "Landroid/content/ContentResolver;->query",
+                "caller": "Lorg/fossify/commons/helpers/K;->e1(Ljava/lang/String; [Ljava/lang/String;)Le5/l;",
+                "dex": "classes.dex",
+                "offset_bytes": 54,
+                "source": "Provider URI reference and query in the same method (heuristic)"
+              },
+              {
+                "api": "Landroid/content/ContentResolver;->query",
+                "caller": "Lorg/fossify/commons/helpers/K;->V(Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;",
+                "dex": "classes.dex",
+                "offset_bytes": 70,
+                "source": "Provider URI reference and query in the same method (heuristic)"
+              },
+              {
+                "api": "Landroid/content/ContentResolver;->query",
+                "caller": "Lorg/fossify/commons/helpers/Z;->c(Ljava/lang/String;)Ljava/lang/String;",
+                "dex": "classes.dex",
+                "offset_bytes": 60,
+                "source": "Provider URI reference and query in the same method (heuristic)"
+              }
+            ],
+            "status": "Found"
+          },
+          "priority": "High",
+          "reason": "Unexplained capability with a code match."
+        }
+      ],
+      "code_scan_available": true
+    },
+    {
+      "package": "org.fossify.calendar",
+      "version": 25,
+      "declared": 12,
+      "scored": 2,
+      "code_status": "1 DEX files",
+      "description_score": 65.8,
+      "description_priority": "High",
+      "description_verdict": "Escalate",
+      "three_source_priority": "High",
+      "three_source_verdict": "Escalate",
+      "reference_priority": "Medium",
+      "verdict_reasons": [
+        "Permission review reached high priority.",
+        "Read contacts declared, weak description fit, code evidence not detected.",
+        "Read calendar declared, weak description fit, code evidence found. Example: Landroid/content/ContentResolver;->query in Lb81;->k(Lorg/fossify/calendar/models/CalDAVCalendar; J Z)V.",
+        "Clipboard read call found in APK bytecode (description alignment weak).",
+        "Location lookup call found in APK bytecode (No manifest declaration for ACCESS_COARSE_LOCATION or ACCESS_FINE_LOCATION)."
+      ],
+      "permissions": [
+        {
+          "label": "Read contacts",
+          "permission": "read_contacts",
+          "human_explained": false,
+          "model_explained": false,
+          "code_usage": {
+            "used": false,
+            "evidence": [],
+            "status": "Not detected"
+          },
+          "priority": "Medium",
+          "reason": "Possible over-permissioning."
+        },
+        {
+          "label": "Read calendar",
+          "permission": "read_calendar",
+          "human_explained": true,
+          "model_explained": false,
+          "code_usage": {
+            "used": true,
+            "evidence": [
+              {
+                "api": "Landroid/content/ContentResolver;->query",
+                "caller": "Lb81;->k(Lorg/fossify/calendar/models/CalDAVCalendar; J Z)V",
+                "dex": "classes.dex",
+                "offset_bytes": 340,
+                "source": "Provider URI reference and query in the same method (heuristic)"
+              }
+            ],
+            "status": "Found"
+          },
+          "priority": "High",
+          "reason": "Unexplained capability with a code match."
+        }
+      ],
+      "code_scan_available": true
+    },
+    {
+      "package": "org.fossify.voicerecorder",
+      "version": 22,
+      "declared": 7,
+      "scored": 1,
+      "code_status": "1 DEX files",
+      "description_score": 47.7,
+      "description_priority": "Medium",
+      "description_verdict": "Review",
+      "three_source_priority": "High",
+      "three_source_verdict": "Escalate",
+      "reference_priority": "Low",
+      "verdict_reasons": [
+        "Permission review reached high priority.",
+        "Microphone declared, weak description fit, code evidence found. Example: Landroid/media/AudioRecord;->startRecording in Lg;->invoke()Ljava/lang/Object;.",
+        "Location lookup call found in APK bytecode (No manifest declaration for ACCESS_COARSE_LOCATION or ACCESS_FINE_LOCATION)."
+      ],
+      "permissions": [
+        {
+          "label": "Microphone",
+          "permission": "microphone",
+          "human_explained": true,
+          "model_explained": false,
+          "code_usage": {
+            "used": true,
+            "evidence": [
+              {
+                "api": "Landroid/media/AudioRecord;->startRecording",
+                "caller": "Lg;->invoke()Ljava/lang/Object;",
+                "dex": "classes.dex",
+                "offset_bytes": 558,
+                "source": "Sensitive API fallback"
+              },
+              {
+                "api": "Landroid/media/MediaRecorder;->setAudioSource",
+                "caller": "Lpn0;-><init>(Lorg/fossify/voicerecorder/services/RecorderService;)V",
+                "dex": "classes.dex",
+                "offset_bytes": 42,
+                "source": "Sensitive API fallback"
+              }
+            ],
+            "status": "Found"
+          },
+          "priority": "High",
+          "reason": "Unexplained capability with a code match."
+        }
+      ],
+      "code_scan_available": true
+    },
+    {
+      "package": "org.y20k.trackbook",
+      "version": 62,
+      "declared": 11,
+      "scored": 1,
+      "code_status": "1 DEX files",
+      "description_score": 0.0,
+      "description_priority": "Low",
+      "description_verdict": "Review",
+      "three_source_priority": "Low",
+      "three_source_verdict": "Review",
+      "reference_priority": "Low",
+      "verdict_reasons": [
+        "Permission review reached medium priority.",
+        "Clipboard read call found in APK bytecode (description alignment weak)."
+      ],
+      "permissions": [
+        {
+          "label": "Location",
+          "permission": "location",
+          "human_explained": true,
+          "model_explained": true,
+          "code_usage": {
+            "used": true,
+            "evidence": [
+              {
+                "api": "Landroid/location/LocationManager;->getLastKnownLocation",
+                "caller": "Lqg;->y(Landroid/content/ContextWrapper;)Landroid/location/Location;",
+                "dex": "classes.dex",
+                "offset_bytes": 250,
+                "source": "Androguard API mapping (API 25)"
+              },
+              {
+                "api": "Landroid/location/LocationManager;->getLastKnownLocation",
+                "caller": "Lqg;->y(Landroid/content/ContextWrapper;)Landroid/location/Location;",
+                "dex": "classes.dex",
+                "offset_bytes": 258,
+                "source": "Androguard API mapping (API 25)"
+              },
+              {
+                "api": "Landroid/location/LocationManager;->requestLocationUpdates",
+                "caller": "Lorg/y20k/trackbook/TrackerService;->a()V",
+                "dex": "classes.dex",
+                "offset_bytes": 112,
+                "source": "Androguard API mapping (API 25)"
+              },
+              {
+                "api": "Landroid/location/LocationManager;->requestLocationUpdates",
+                "caller": "Lorg/y20k/trackbook/TrackerService;->b()V",
+                "dex": "classes.dex",
+                "offset_bytes": 120,
+                "source": "Androguard API mapping (API 25)"
+              },
+              {
+                "api": "Landroid/location/LocationManager;->removeUpdates",
+                "caller": "Lorg/y20k/trackbook/TrackerService;->f()V",
+                "dex": "classes.dex",
+                "offset_bytes": 38,
+                "source": "Androguard API mapping (API 25)"
+              },
+              {
+                "api": "Landroid/location/LocationManager;->removeUpdates",
+                "caller": "Lorg/y20k/trackbook/TrackerService;->g()V",
+                "dex": "classes.dex",
+                "offset_bytes": 38,
+                "source": "Androguard API mapping (API 25)"
+              },
+              {
+                "api": "Landroid/location/LocationManager;->getLastKnownLocation",
+                "caller": "Lv4;->e()I",
+                "dex": "classes.dex",
+                "offset_bytes": 122,
+                "source": "Androguard API mapping (API 25)"
+              },
+              {
+                "api": "Landroid/location/LocationManager;->getLastKnownLocation",
+                "caller": "Lv4;->e()I",
+                "dex": "classes.dex",
+                "offset_bytes": 180,
+                "source": "Androguard API mapping (API 25)"
+              }
+            ],
+            "status": "Found"
+          },
+          "priority": "Low",
+          "reason": "Explained capability with a code match."
+        }
+      ],
+      "code_scan_available": true
+    },
+    {
+      "package": "com.kgurgul.cpuinfo",
+      "version": 60700,
+      "declared": 9,
+      "scored": 0,
+      "code_status": "1 DEX files",
+      "description_score": null,
+      "description_priority": null,
+      "description_verdict": "Review",
+      "three_source_priority": null,
+      "three_source_verdict": "Review",
+      "reference_priority": null,
+      "verdict_reasons": [
+        "No supported permissions were scored.",
+        "Clipboard read call found in APK bytecode (description alignment weak)."
+      ],
+      "permissions": [],
+      "code_scan_available": true
+    },
+    {
+      "package": "com.fsck.k9",
+      "version": 39048,
+      "declared": 16,
+      "scored": 2,
+      "code_status": "2 DEX files",
+      "description_score": 55.7,
+      "description_priority": "High",
+      "description_verdict": "Escalate",
+      "three_source_priority": "High",
+      "three_source_verdict": "Escalate",
+      "reference_priority": "High",
+      "verdict_reasons": [
+        "Permission review reached high priority.",
+        "Read contacts declared, weak description fit, code evidence found. Example: Landroid/content/ContentResolver;->query in Lapp/k9mail/core/android/common/contact/ContentResolverContactDataSource;->getCursorFor(Lnet/thunderbird/core/common/mail/EmailAddress;)Landroid/database/Cursor;.",
+        "Location lookup call found in APK bytecode (No manifest declaration for ACCESS_COARSE_LOCATION or ACCESS_FINE_LOCATION).",
+        "Clipboard read call found in APK bytecode (description alignment weak)."
+      ],
+      "permissions": [
+        {
+          "label": "Camera",
+          "permission": "camera",
+          "human_explained": false,
+          "model_explained": true,
+          "code_usage": {
+            "used": true,
+            "evidence": [
+              {
+                "api": "Landroid/hardware/camera2/CameraManager;->openCamera",
+                "caller": "Landroidx/camera/camera2/pipe/compat/Api28Compat;->openCamera(Landroid/hardware/camera2/CameraManager; Ljava/lang/String; Ljava/util/concurrent/Executor; Landroid/hardware/camera2/CameraDevice$StateCallback;)V",
+                "dex": "classes.dex",
+                "offset_bytes": 6,
+                "source": "Sensitive API fallback"
+              },
+              {
+                "api": "Landroid/hardware/camera2/CameraManager;->openCamera",
+                "caller": "Landroidx/cardview/widget/CardView$1;->openCamera-RzXb1QE(Ljava/lang/String; Landroid/hardware/camera2/CameraDevice$StateCallback;)V",
+                "dex": "classes.dex",
+                "offset_bytes": 126,
+                "source": "Sensitive API fallback"
+              }
+            ],
+            "status": "Found"
+          },
+          "priority": "Low",
+          "reason": "Explained capability with a code match."
+        },
+        {
+          "label": "Read contacts",
+          "permission": "read_contacts",
+          "human_explained": false,
+          "model_explained": false,
+          "code_usage": {
+            "used": true,
+            "evidence": [
+              {
+                "api": "Landroid/content/ContentResolver;->query",
+                "caller": "Lapp/k9mail/core/android/common/contact/ContentResolverContactDataSource;->getCursorFor(Lnet/thunderbird/core/common/mail/EmailAddress;)Landroid/database/Cursor;",
+                "dex": "classes.dex",
+                "offset_bytes": 68,
+                "source": "Provider URI reference and query in the same method (heuristic)"
+              },
+              {
+                "api": "Landroid/content/ContentResolver;->query",
+                "caller": "Lcom/fsck/k9/activity/compose/RecipientLoader;->loadInBackground()Ljava/lang/Object;",
+                "dex": "classes.dex",
+                "offset_bytes": 136,
+                "source": "Provider URI reference and query in the same method (heuristic)"
+              },
+              {
+                "api": "Landroid/content/ContentResolver;->query",
+                "caller": "Lcom/fsck/k9/activity/compose/RecipientLoader;->loadInBackground()Ljava/lang/Object;",
+                "dex": "classes.dex",
+                "offset_bytes": 248,
+                "source": "Provider URI reference and query in the same method (heuristic)"
+              },
+              {
+                "api": "Landroid/content/ContentResolver;->query",
+                "caller": "Lcom/fsck/k9/activity/compose/RecipientLoader;->loadInBackground()Ljava/lang/Object;",
+                "dex": "classes.dex",
+                "offset_bytes": 338,
+                "source": "Provider URI reference and query in the same method (heuristic)"
+              },
+              {
+                "api": "Landroid/content/ContentResolver;->query",
+                "caller": "Lcom/fsck/k9/activity/compose/RecipientLoader;->loadInBackground()Ljava/lang/Object;",
+                "dex": "classes.dex",
+                "offset_bytes": 422,
+                "source": "Provider URI reference and query in the same method (heuristic)"
+              },
+              {
+                "api": "Landroid/content/ContentResolver;->query",
+                "caller": "Lcom/fsck/k9/activity/compose/RecipientLoader;->loadInBackground()Ljava/lang/Object;",
+                "dex": "classes.dex",
+                "offset_bytes": 590,
+                "source": "Provider URI reference and query in the same method (heuristic)"
+              },
+              {
+                "api": "Landroid/content/ContentResolver;->query",
+                "caller": "Lcom/fsck/k9/activity/compose/RecipientLoader;->loadInBackground()Ljava/lang/Object;",
+                "dex": "classes.dex",
+                "offset_bytes": 816,
+                "source": "Provider URI reference and query in the same method (heuristic)"
+              },
+              {
+                "api": "Landroid/content/ContentResolver;->query",
+                "caller": "Lcom/fsck/k9/activity/compose/RecipientLoader;->loadInBackground()Ljava/lang/Object;",
+                "dex": "classes.dex",
+                "offset_bytes": 950,
+                "source": "Provider URI reference and query in the same method (heuristic)"
+              }
+            ],
+            "status": "Found"
+          },
+          "priority": "High",
+          "reason": "Unexplained capability with a code match."
+        }
+      ],
+      "code_scan_available": true
+    },
+    {
+      "package": "org.secuso.privacyfriendlysudoku",
+      "version": 101,
+      "declared": 4,
+      "scored": 0,
+      "code_status": "2 DEX files",
+      "description_score": null,
+      "description_priority": null,
+      "description_verdict": "Review",
+      "three_source_priority": null,
+      "three_source_verdict": "Review",
+      "reference_priority": null,
+      "verdict_reasons": [
+        "No supported permissions were scored.",
+        "Location lookup call found in APK bytecode (No manifest declaration for ACCESS_COARSE_LOCATION or ACCESS_FINE_LOCATION).",
+        "Clipboard read call found in APK bytecode (description alignment weak)."
+      ],
+      "permissions": [],
+      "code_scan_available": true
+    },
+    {
+      "package": "org.schabi.newpipe",
+      "version": 1017,
+      "declared": 11,
+      "scored": 1,
+      "code_status": "3 DEX files",
+      "description_score": 72.9,
+      "description_priority": "High",
+      "description_verdict": "Escalate",
+      "three_source_priority": "High",
+      "three_source_verdict": "Escalate",
+      "reference_priority": null,
+      "verdict_reasons": [
+        "Permission review reached high priority.",
+        "Display overlay declared, weak description fit, code evidence outside coverage.",
+        "Location lookup call found in APK bytecode (No manifest declaration for ACCESS_COARSE_LOCATION or ACCESS_FINE_LOCATION).",
+        "Clipboard read call found in APK bytecode (description alignment weak).",
+        "Sensor listener call found in APK bytecode (description alignment weak)."
+      ],
+      "permissions": [
+        {
+          "label": "Display overlay",
+          "permission": "display_overlay",
+          "human_explained": false,
+          "model_explained": false,
+          "code_usage": {
+            "used": false,
+            "evidence": [],
+            "status": "Outside coverage"
+          },
+          "priority": "High",
+          "reason": "Text-based priority; code evidence unavailable or outside coverage."
+        }
+      ],
+      "code_scan_available": true
+    },
+    {
+      "package": "org.billthefarmer.diary",
+      "version": 1105,
+      "declared": 5,
+      "scored": 1,
+      "code_status": "1 DEX files",
+      "description_score": 62.0,
+      "description_priority": "High",
+      "description_verdict": "Escalate",
+      "three_source_priority": "Medium",
+      "three_source_verdict": "Review",
+      "reference_priority": "Low",
+      "verdict_reasons": [
+        "Permission review reached medium priority.",
+        "Read calendar declared, weak description fit, code evidence not detected."
+      ],
+      "permissions": [
+        {
+          "label": "Read calendar",
+          "permission": "read_calendar",
+          "human_explained": true,
+          "model_explained": false,
+          "code_usage": {
+            "used": false,
+            "evidence": [],
+            "status": "Not detected"
+          },
+          "priority": "Medium",
+          "reason": "Possible over-permissioning."
+        }
+      ],
+      "code_scan_available": true
+    },
+    {
+      "package": "org.billthefarmer.tuner",
+      "version": 158,
+      "declared": 2,
+      "scored": 1,
+      "code_status": "1 DEX files",
+      "description_score": 59.0,
+      "description_priority": "High",
+      "description_verdict": "Escalate",
+      "three_source_priority": "High",
+      "three_source_verdict": "Escalate",
+      "reference_priority": "Low",
+      "verdict_reasons": [
+        "Permission review reached high priority.",
+        "Microphone declared, weak description fit, code evidence found. Example: Landroid/media/AudioRecord;->startRecording in Lorg/billthefarmer/tuner/Tuner$Audio;->processAudio()V."
+      ],
+      "permissions": [
+        {
+          "label": "Microphone",
+          "permission": "microphone",
+          "human_explained": true,
+          "model_explained": false,
+          "code_usage": {
+            "used": true,
+            "evidence": [
+              {
+                "api": "Landroid/media/AudioRecord;->startRecording",
+                "caller": "Lorg/billthefarmer/tuner/Tuner$Audio;->processAudio()V",
+                "dex": "classes.dex",
+                "offset_bytes": 210,
+                "source": "Sensitive API fallback"
+              }
+            ],
+            "status": "Found"
+          },
+          "priority": "High",
+          "reason": "Unexplained capability with a code match."
+        }
+      ],
+      "code_scan_available": true
+    },
+    {
+      "package": "org.fossify.camera",
+      "version": 11,
+      "declared": 10,
+      "scored": 3,
+      "code_status": "1 DEX files",
+      "description_score": 47.3,
+      "description_priority": "Medium",
+      "description_verdict": "Review",
+      "three_source_priority": "High",
+      "three_source_verdict": "Escalate",
+      "reference_priority": "High",
+      "verdict_reasons": [
+        "Permission review reached high priority.",
+        "Microphone declared, weak description fit, code evidence found. Example: Landroid/media/AudioRecord;->startRecording in Lh0/f;->d()V.",
+        "Clipboard read call found in APK bytecode (description alignment weak)."
+      ],
+      "permissions": [
+        {
+          "label": "Microphone",
+          "permission": "microphone",
+          "human_explained": true,
+          "model_explained": false,
+          "code_usage": {
+            "used": true,
+            "evidence": [
+              {
+                "api": "Landroid/media/AudioRecord;->startRecording",
+                "caller": "Lh0/f;->d()V",
+                "dex": "classes.dex",
+                "offset_bytes": 90,
+                "source": "Sensitive API fallback"
+              }
+            ],
+            "status": "Found"
+          },
+          "priority": "High",
+          "reason": "Unexplained capability with a code match."
+        },
+        {
+          "label": "Camera",
+          "permission": "camera",
+          "human_explained": true,
+          "model_explained": true,
+          "code_usage": {
+            "used": true,
+            "evidence": [
+              {
+                "api": "Landroid/hardware/camera2/CameraManager;->openCamera",
+                "caller": "Lx/B;->D(Z)V",
+                "dex": "classes.dex",
+                "offset_bytes": 110,
+                "source": "Sensitive API fallback"
+              },
+              {
+                "api": "Landroid/hardware/camera2/CameraManager;->openCamera",
+                "caller": "Lx/p;->v(Lh2/i;)Ljava/lang/Object;",
+                "dex": "classes.dex",
+                "offset_bytes": 328,
+                "source": "Sensitive API fallback"
+              }
+            ],
+            "status": "Found"
+          },
+          "priority": "Low",
+          "reason": "Explained capability with a code match."
+        },
+        {
+          "label": "Location",
+          "permission": "location",
+          "human_explained": false,
+          "model_explained": true,
+          "code_usage": {
+            "used": true,
+            "evidence": [
+              {
+                "api": "Landroid/location/LocationManager;->getLastKnownLocation",
+                "caller": "Lb6/e;->a()Landroid/location/Location;",
+                "dex": "classes.dex",
+                "offset_bytes": 78,
+                "source": "Androguard API mapping (API 25)"
+              },
+              {
+                "api": "Landroid/location/LocationManager;->requestLocationUpdates",
+                "caller": "Lb6/e;->e()V",
+                "dex": "classes.dex",
+                "offset_bytes": 88,
+                "source": "Androguard API mapping (API 25)"
+              },
+              {
+                "api": "Landroid/location/LocationManager;->removeUpdates",
+                "caller": "Lc6/f;->onPause(Landroidx/lifecycle/t;)V",
+                "dex": "classes.dex",
+                "offset_bytes": 24,
+                "source": "Androguard API mapping (API 25)"
+              },
+              {
+                "api": "Landroid/location/LocationManager;->getLastKnownLocation",
+                "caller": "Lj/u;->h()I",
+                "dex": "classes.dex",
+                "offset_bytes": 120,
+                "source": "Androguard API mapping (API 25)"
+              },
+              {
+                "api": "Landroid/location/LocationManager;->getLastKnownLocation",
+                "caller": "Lj/u;->h()I",
+                "dex": "classes.dex",
+                "offset_bytes": 178,
+                "source": "Androguard API mapping (API 25)"
+              }
+            ],
+            "status": "Found"
+          },
+          "priority": "Low",
+          "reason": "Explained capability with a code match."
+        }
+      ],
+      "code_scan_available": true
+    },
+    {
+      "package": "org.fossify.phone",
+      "version": 22,
+      "declared": 20,
+      "scored": 3,
+      "code_status": "1 DEX files",
+      "description_score": 63.4,
+      "description_priority": "High",
+      "description_verdict": "Escalate",
+      "three_source_priority": "High",
+      "three_source_verdict": "Escalate",
+      "reference_priority": null,
+      "verdict_reasons": [
+        "Permission review reached high priority.",
+        "Read contacts declared, weak description fit, code evidence found. Example: Landroid/content/ContentResolver;->query in LA5/f;->a()Ljava/lang/Object;.",
+        "Display overlay declared, weak description fit, code evidence outside coverage.",
+        "Clipboard read call found in APK bytecode (description alignment weak).",
+        "Location lookup call found in APK bytecode (No manifest declaration for ACCESS_COARSE_LOCATION or ACCESS_FINE_LOCATION)."
+      ],
+      "permissions": [
+        {
+          "label": "Read contacts",
+          "permission": "read_contacts",
+          "human_explained": true,
+          "model_explained": false,
+          "code_usage": {
+            "used": true,
+            "evidence": [
+              {
+                "api": "Landroid/content/ContentResolver;->query",
+                "caller": "LA5/f;->a()Ljava/lang/Object;",
+                "dex": "classes.dex",
+                "offset_bytes": 2592,
+                "source": "Provider URI reference and query in the same method (heuristic)"
+              },
+              {
+                "api": "Landroid/content/ContentResolver;->query",
+                "caller": "Lorg/fossify/phone/services/SimpleCallScreeningService;->onScreenCall(Landroid/telecom/Call$Details;)V",
+                "dex": "classes.dex",
+                "offset_bytes": 208,
+                "source": "Provider URI reference and query in the same method (heuristic)"
+              }
+            ],
+            "status": "Found"
+          },
+          "priority": "High",
+          "reason": "Unexplained capability with a code match."
+        },
+        {
+          "label": "Microphone",
+          "permission": "microphone",
+          "human_explained": false,
+          "model_explained": true,
+          "code_usage": {
+            "used": false,
+            "evidence": [],
+            "status": "Not detected"
+          },
+          "priority": "Low",
+          "reason": "Possible leftover capability."
+        },
+        {
+          "label": "Display overlay",
+          "permission": "display_overlay",
+          "human_explained": false,
+          "model_explained": false,
+          "code_usage": {
+            "used": false,
+            "evidence": [],
+            "status": "Outside coverage"
+          },
+          "priority": "High",
+          "reason": "Text-based priority; code evidence unavailable or outside coverage."
+        }
+      ],
+      "code_scan_available": true
+    },
+    {
+      "package": "org.secuso.privacyfriendlynotes",
+      "version": 105,
+      "declared": 6,
+      "scored": 2,
+      "code_status": "3 DEX files",
+      "description_score": 0.0,
+      "description_priority": "Low",
+      "description_verdict": "Review",
+      "three_source_priority": "Low",
+      "three_source_verdict": "Review",
+      "reference_priority": "Medium",
+      "verdict_reasons": [
+        "Permission review reached medium priority.",
+        "Location lookup call found in APK bytecode (No manifest declaration for ACCESS_COARSE_LOCATION or ACCESS_FINE_LOCATION).",
+        "Clipboard read call found in APK bytecode (description alignment weak)."
+      ],
+      "permissions": [
+        {
+          "label": "Microphone",
+          "permission": "microphone",
+          "human_explained": true,
+          "model_explained": true,
+          "code_usage": {
+            "used": true,
+            "evidence": [
+              {
+                "api": "Landroid/media/MediaRecorder;->setAudioSource",
+                "caller": "Lorg/secuso/privacyfriendlynotes/ui/notes/AudioNoteActivity;->startRecording()V",
+                "dex": "classes3.dex",
+                "offset_bytes": 32,
+                "source": "Sensitive API fallback"
+              }
+            ],
+            "status": "Found"
+          },
+          "priority": "Low",
+          "reason": "Explained capability with a code match."
+        },
+        {
+          "label": "Camera",
+          "permission": "camera",
+          "human_explained": false,
+          "model_explained": true,
+          "code_usage": {
+            "used": false,
+            "evidence": [],
+            "status": "Not detected"
+          },
+          "priority": "Low",
+          "reason": "Possible leftover capability."
+        }
+      ],
+      "code_scan_available": true
+    }
+  ]
+}

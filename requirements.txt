@@ -9,3 +9,4 @@ pyaxmlparser==0.3.31
 pillow==13.0.0
 zxing-cpp==3.2.2
 androguard==4.1.3
+groq==1.7.0

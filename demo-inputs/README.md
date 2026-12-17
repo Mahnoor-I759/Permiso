@@ -1,15 +1,13 @@
 # PermissionWatch demo inputs
 
-Upload the ZIP or PNG files from this folder to the matching dashboard view. The examples contain harmless test data and use reserved example domains.
+Upload the ZIP files from this folder under **Other tools**. The examples contain harmless test data and use reserved example domains.
 
 | File | View | Expected findings |
 | --- | --- | --- |
-| [zip-inspection-demo.zip](zip-inspection-demo.zip) | Inspect ZIP | File type mismatch, high compression ratio, and a nested archive |
-| [active-content-demo.zip](active-content-demo.zip) | Inspect ZIP | Active file types, URL indicators in an internet shortcut, and a file type mismatch |
-| [phishing-style-demo-qr.png](phishing-style-demo-qr.png) | Links and QR | User information before the host, unencrypted HTTP, and a nonstandard port |
-| [download-and-redirect-demo-qr.png](download-and-redirect-demo-qr.png) | Links and QR | An APK download path and a query parameter pointing to a different host |
+| [zip-inspection-demo.zip](zip-inspection-demo.zip) | Other tools | File type mismatch, high compression ratio, and a nested archive |
+| [active-content-demo.zip](active-content-demo.zip) | Other tools | Active file types, URL indicators in an internet shortcut, and a file type mismatch |
 
-[Demo URLs](urls.txt) contains the two QR payloads and a clean HTTPS comparison to paste into **Links and QR**.
+The archived QR images and [URL test strings](urls.txt) can be exercised using the standalone link-inspection functions in `scripts/link_inspection.py`.
 
 ## APK fixtures
 

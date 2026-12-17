@@ -1,0 +1,195 @@
+{
+  "description_method": "Brief paraphrases of public F-Droid listings, manually annotated for plausible description support of the six classifier capabilities before model and code inspection. All unlisted capabilities are treated as unexplained by the supplied text. A2DP uses version 137 for continuity with the previous demo; other app versions are the suggested versions at collection.",
+  "apps": [
+    {
+      "package": "a2dp.Vol",
+      "version": 137,
+      "filename": "a2dp.Vol_137.apk",
+      "sha256": "fb913cccb0957c5b52caea48c3ef7a3ce1d616219b47eed65482097920fe8cc5",
+      "description_source": "https://f-droid.org/en/packages/a2dp.Vol/",
+      "download_url": "https://f-droid.org/repo/a2dp.Vol_137.apk",
+      "mirror_url": "https://ftp.lysator.liu.se/pub/fdroid/repo/a2dp.Vol_137.apk",
+      "description": "Automatically adjusts Bluetooth media volume, reads incoming text messages aloud and remembers your car's location.",
+      "explained": [
+        "location"
+      ]
+    },
+    {
+      "package": "net.sourceforge.opencamera",
+      "version": 97,
+      "filename": "net.sourceforge.opencamera_97.apk",
+      "sha256": "4a9c6d8c98d536e8858bb15c15aa405124e4190a23fe641e6e53cbeb35a930d9",
+      "description_source": "https://f-droid.org/en/packages/net.sourceforge.opencamera/",
+      "download_url": "https://f-droid.org/repo/net.sourceforge.opencamera_97.apk",
+      "mirror_url": "https://ftp.lysator.liu.se/pub/fdroid/repo/net.sourceforge.opencamera_97.apk",
+      "description": "Take photos and record video with focus and exposure controls, geotagging, and external microphone support.",
+      "explained": [
+        "camera",
+        "microphone",
+        "location"
+      ]
+    },
+    {
+      "package": "org.fossify.contacts",
+      "version": 13,
+      "filename": "org.fossify.contacts_13.apk",
+      "sha256": "6a89be96b5ec39f5e2b11bd61dc7031f4b88261b324ab13af5743fbc62f0cddb",
+      "description_source": "https://f-droid.org/en/packages/org.fossify.contacts/",
+      "download_url": "https://f-droid.org/repo/org.fossify.contacts_13.apk",
+      "mirror_url": "https://ftp.lysator.liu.se/pub/fdroid/repo/org.fossify.contacts_13.apk",
+      "description": "Search, organize, back up and synchronize contact information. Manage groups and export or import vCards.",
+      "explained": [
+        "read_contacts"
+      ]
+    },
+    {
+      "package": "org.fossify.calendar",
+      "version": 25,
+      "filename": "org.fossify.calendar_25.apk",
+      "sha256": "2825816d0a972bd85eb289e556221293fadecfd3179a4a2531bde6f89c6f0238",
+      "description_source": "https://f-droid.org/en/packages/org.fossify.calendar/",
+      "download_url": "https://f-droid.org/repo/org.fossify.calendar_25.apk",
+      "mirror_url": "https://ftp.lysator.liu.se/pub/fdroid/repo/org.fossify.calendar_25.apk",
+      "description": "Create calendar events, synchronize calendars, set reminders, and manage appointments in several calendar views.",
+      "explained": [
+        "read_calendar"
+      ]
+    },
+    {
+      "package": "org.fossify.voicerecorder",
+      "version": 22,
+      "filename": "org.fossify.voicerecorder_22.apk",
+      "sha256": "4327681aa24a272d85b900344009ea9f4c04f2414e18eb2686c7ebf332a22d78",
+      "description_source": "https://f-droid.org/en/packages/org.fossify.voicerecorder/",
+      "download_url": "https://f-droid.org/repo/org.fossify.voicerecorder_22.apk",
+      "mirror_url": "https://ftp.lysator.liu.se/pub/fdroid/repo/org.fossify.voicerecorder_22.apk",
+      "description": "Record spoken memos, music and other audio using the device microphone and display the sound level.",
+      "explained": [
+        "microphone"
+      ]
+    },
+    {
+      "package": "org.y20k.trackbook",
+      "version": 62,
+      "filename": "org.y20k.trackbook_62.apk",
+      "sha256": "b88a74d3901dc7a0a9bccc597199864c23d0e655f64ecd1f0e8ee508f3fd7379",
+      "description_source": "https://f-droid.org/en/packages/org.y20k.trackbook/",
+      "download_url": "https://f-droid.org/repo/org.y20k.trackbook_62.apk",
+      "mirror_url": "https://ftp.lysator.liu.se/pub/fdroid/repo/org.y20k.trackbook_62.apk",
+      "description": "Record movement and trace routes on an OpenStreetMap-based map during hikes, travel and exercise.",
+      "explained": [
+        "location"
+      ]
+    },
+    {
+      "package": "com.kgurgul.cpuinfo",
+      "version": 60700,
+      "filename": "com.kgurgul.cpuinfo_60700.apk",
+      "sha256": "add5b106513c85c99689134959f1ed522bbd9ef54478d9e522b7d5658b33849d",
+      "description_source": "https://f-droid.org/en/packages/com.kgurgul.cpuinfo/",
+      "download_url": "https://f-droid.org/repo/com.kgurgul.cpuinfo_60700.apk",
+      "mirror_url": "https://ftp.lysator.liu.se/pub/fdroid/repo/com.kgurgul.cpuinfo_60700.apk",
+      "description": "Display device hardware, OS, battery, network interface, sensor and installed application information.",
+      "explained": []
+    },
+    {
+      "package": "com.fsck.k9",
+      "version": 39048,
+      "filename": "com.fsck.k9_39048.apk",
+      "sha256": "0844af8ad2d778b990d58626a9a43c61ed0c64b2f1fd1d73c835e5273ded00dc",
+      "description_source": "https://f-droid.org/en/packages/com.fsck.k9/",
+      "download_url": "https://f-droid.org/repo/com.fsck.k9_39048.apk",
+      "mirror_url": "https://ftp.lysator.liu.se/pub/fdroid/repo/com.fsck.k9_39048.apk",
+      "description": "Open-source email client with account management, a unified inbox, background synchronization, search and OpenPGP encryption.",
+      "explained": []
+    },
+    {
+      "package": "org.secuso.privacyfriendlysudoku",
+      "version": 101,
+      "filename": "org.secuso.privacyfriendlysudoku_101.apk",
+      "sha256": "1aff917f4ac9952bd956f2b19589787b015decc23b4c13268d19f1437c68b5b3",
+      "description_source": "https://f-droid.org/en/packages/org.secuso.privacyfriendlysudoku/",
+      "download_url": "https://f-droid.org/repo/org.secuso.privacyfriendlysudoku_101.apk",
+      "mirror_url": "https://ftp.lysator.liu.se/pub/fdroid/repo/org.secuso.privacyfriendlysudoku_101.apk",
+      "description": "Play and generate Sudoku puzzles in several grid sizes, with difficulty controls, sharing and daily puzzles.",
+      "explained": []
+    },
+    {
+      "package": "org.schabi.newpipe",
+      "version": 1017,
+      "filename": "org.schabi.newpipe_1017.apk",
+      "sha256": "576228432fd261ab3d34b30ea9d5a23b3d53022e18c98f5b5e2e18b885988f05",
+      "description_source": "https://f-droid.org/en/packages/org.schabi.newpipe/",
+      "download_url": "https://f-droid.org/repo/org.schabi.newpipe_1017.apk",
+      "mirror_url": "https://ftp.lysator.liu.se/pub/fdroid/repo/org.schabi.newpipe_1017.apk",
+      "description": "Lightweight video frontend for browsing YouTube without a Google account or Google framework libraries.",
+      "explained": []
+    },
+    {
+      "package": "org.billthefarmer.diary",
+      "version": 1105,
+      "filename": "org.billthefarmer.diary_1105.apk",
+      "sha256": "979e8cd8702ab5c0440c2cd094de0d6bdf109632857002966e62af5e9add93ef",
+      "description_source": "https://f-droid.org/en/packages/org.billthefarmer.diary/",
+      "download_url": "https://f-droid.org/repo/org.billthefarmer.diary_1105.apk",
+      "mirror_url": "https://ftp.lysator.liu.se/pub/fdroid/repo/org.billthefarmer.diary_1105.apk",
+      "description": "Write personal diary entries, display media and maps, import and add calendar events, and back up notes to a ZIP file.",
+      "explained": [
+        "read_calendar"
+      ]
+    },
+    {
+      "package": "org.billthefarmer.tuner",
+      "version": 158,
+      "filename": "org.billthefarmer.tuner_158.apk",
+      "sha256": "7fbfaee87f3402f7c4b269ac42a36a2ff2c91b382655647efad23d631caff944",
+      "description_source": "https://f-droid.org/en/packages/org.billthefarmer.tuner/",
+      "download_url": "https://f-droid.org/repo/org.billthefarmer.tuner_158.apk",
+      "mirror_url": "https://ftp.lysator.liu.se/pub/fdroid/repo/org.billthefarmer.tuner_158.apk",
+      "description": "Tune musical instruments by analyzing the input sound signal, displaying pitch, frequency error, spectrum and strobe.",
+      "explained": [
+        "microphone"
+      ]
+    },
+    {
+      "package": "org.fossify.camera",
+      "version": 11,
+      "filename": "org.fossify.camera_11.apk",
+      "sha256": "116004fd8743f9e47bf25eb9c6049eb77d3f19d59506c3f47513f584c6138435",
+      "description_source": "https://f-droid.org/en/packages/org.fossify.camera/",
+      "download_url": "https://f-droid.org/repo/org.fossify.camera_11.apk",
+      "mirror_url": "https://ftp.lysator.liu.se/pub/fdroid/repo/org.fossify.camera_11.apk",
+      "description": "Capture photos and videos, switch between front and rear cameras and customize image quality, resolution, flash and zoom.",
+      "explained": [
+        "camera",
+        "microphone"
+      ]
+    },
+    {
+      "package": "org.fossify.phone",
+      "version": 22,
+      "filename": "org.fossify.phone_22.apk",
+      "sha256": "d1ad08467034e5138a6e68f03b6e150f0bb010dfcbf490ff3d2bd4822b755728",
+      "description_source": "https://f-droid.org/en/packages/org.fossify.phone/",
+      "download_url": "https://f-droid.org/repo/org.fossify.phone_22.apk",
+      "mirror_url": "https://ftp.lysator.liu.se/pub/fdroid/repo/org.fossify.phone_22.apk",
+      "description": "Place and manage everyday phone calls using a customizable, privacy-focused dialing interface.",
+      "explained": [
+        "read_contacts"
+      ]
+    },
+    {
+      "package": "org.secuso.privacyfriendlynotes",
+      "version": 105,
+      "filename": "org.secuso.privacyfriendlynotes_105.apk",
+      "sha256": "71e874f45fa4655f14296fce13791a82f994ea9bc26699f433383f0b4d334037",
+      "description_source": "https://f-droid.org/en/packages/org.secuso.privacyfriendlynotes/",
+      "download_url": "https://f-droid.org/repo/org.secuso.privacyfriendlynotes_105.apk",
+      "mirror_url": "https://ftp.lysator.liu.se/pub/fdroid/repo/org.secuso.privacyfriendlynotes_105.apk",
+      "description": "Create and organize text, checklist, audio and sketch notes, record audio notes, set reminders and export notes locally.",
+      "explained": [
+        "microphone"
+      ]
+    }
+  ]
+}
